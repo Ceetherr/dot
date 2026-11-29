@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": ".",
+  "short_name": ".",
+  "description": "ردیاب خصوصی قاعدگی با تقویم شمسی و میلادی، کاملاً آفلاین و بدون ارسال داده.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#B84A62",
+  "background_color": "#FAF8F7",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
