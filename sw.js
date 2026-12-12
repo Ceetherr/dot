@@ -1,5 +1,5 @@
 /* . — Service Worker (Offline Support with Safe Updates) */
-const CACHE_NAME = 'dot-shell-v4';
+const CACHE_NAME = 'dot-shell-v8';
 const FONT_CACHE_NAME = 'dot-fonts-v1';
 
 const APP_SHELL_ASSETS = [
