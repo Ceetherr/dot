@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>.</title>
-  <meta name="description" content="تقویم و ردیاب خصوصی قاعدگی با پشتیبانی از تقویم شمسی و میلادی، کاملاً آفلاین و بدون ارسال داده." />
+  <meta name="description" content="تقویم و ردیاب خصوصی قاعدگی با پشتیبانی از تقویم شمسی و میلادی، کارکرد آفلاین و همگام‌سازی ابری اختیاری." />
   <meta property="og:title" content="." />
-  <meta property="og:description" content="تقویم و ردیاب خصوصی قاعدگی با پشتیبانی از تقویم شمسی و میلادی، کاملاً آفلاین و بدون ارسال داده." />
+  <meta property="og:description" content="تقویم و ردیاب خصوصی قاعدگی با پشتیبانی از تقویم شمسی و میلادی، کارکرد آفلاین و همگام‌سازی ابری اختیاری." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#FAF8F7" id="metaThemeColor" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <!-- تنها درخواست خارجی مجاز برای بارگذاری فونت فارسی وزیرمتن -->
+  <!-- بارگذاری فونت فارسی وزیرمتن -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -32,17 +32,42 @@
       --border: #E5DCDF;
       --text: #241E20;
       --text-muted: #6B5E63;
-      --accent: #B84A62;
-      --accent-hover: #9F3B51;
-      --accent-soft: #FBECEF;
-      --accent-ink: #7D2338;
+
+      /* رنگ‌های نرم و یکپارچه هر فاز چرخه (مشترک در حلقه و تقویم) */
+      --phase-period: #C24562;
+      --phase-period-hover: #A63651;
+      --phase-period-soft: #FBE9EE;
+      --phase-period-border: #D46881;
+
+      --phase-follicular: #7A5C8C;
+      --phase-follicular-soft: #F3EEF7;
+      --phase-follicular-border: #BFAAD0;
+
+      --phase-fertile: #2A7A71;
+      --phase-fertile-soft: #E5F4F2;
+      --phase-fertile-border: #6FB3AA;
+
+      --phase-luteal: #A3682C;
+      --phase-luteal-soft: #FAF1E4;
+      --phase-luteal-border: #C8965E;
+
+      --phase-late: #B8423F;
+      --phase-late-soft: #FDECEC;
+
+      --accent: var(--phase-period);
+      --accent-hover: var(--phase-period-hover);
+      --accent-soft: var(--phase-period-soft);
+      --accent-ink: #7A1F36;
       --on-accent: #FFFFFF;
-      --predicted-bg: #F6EFF2;
-      --predicted-border: #C98295;
-      --symptom-dot: #3D7A74;
-      --symptom-soft: #E9F3F2;
+      --predicted-bg: var(--phase-period-soft);
+      --predicted-border: var(--phase-period-border);
+      --window-bg: var(--phase-luteal-soft);
+      --window-border: var(--phase-luteal-border);
+      --symptom-dot: var(--phase-fertile);
+      --symptom-soft: var(--phase-fertile-soft);
+      --spotting-color: #C76A1A;
       --warn-bg: #FDF6E9;
-      --warn-border: #E5CD9B;
+      --warn-border: #DFC38D;
       --warn-text: #6B4D18;
       --danger: #B93838;
       --danger-soft: #FCECEC;
@@ -52,9 +77,22 @@
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --top-bar-h: 48px;
-      --nav-bar-h: 60px;
+      --top-bar-h: 44px;
+      --nav-bar-h: 52px;
       --font-sans: 'Vazirmatn', Tahoma, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    @media (min-width: 640px) {
+      :root {
+        --top-bar-h: 48px;
+        --nav-bar-h: 60px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      :root {
+        --top-bar-h: 56px;
+      }
     }
 
     @media (prefers-color-scheme: dark) {
@@ -66,15 +104,39 @@
         --border: #382E33;
         --text: #F2ECEE;
         --text-muted: #AFA2A7;
-        --accent: #E07A91;
-        --accent-hover: #EB8FA4;
-        --accent-soft: #4A222D;
+
+        --phase-period: #E27A92;
+        --phase-period-hover: #EC8FA4;
+        --phase-period-soft: #3D1D27;
+        --phase-period-border: #C45C75;
+
+        --phase-follicular: #BEA1CF;
+        --phase-follicular-soft: #2A2031;
+        --phase-follicular-border: #7C5F8E;
+
+        --phase-fertile: #5CC0B5;
+        --phase-fertile-soft: #183431;
+        --phase-fertile-border: #3D8F86;
+
+        --phase-luteal: #DEA970;
+        --phase-luteal-soft: #2F2417;
+        --phase-luteal-border: #A87B49;
+
+        --phase-late: #EA7A77;
+        --phase-late-soft: #3B1E1E;
+
+        --accent: var(--phase-period);
+        --accent-hover: var(--phase-period-hover);
+        --accent-soft: var(--phase-period-soft);
         --accent-ink: #FAD3DC;
         --on-accent: #1B0D12;
-        --predicted-bg: #2A1F25;
-        --predicted-border: #A86375;
-        --symptom-dot: #5EB5AC;
-        --symptom-soft: #1E3533;
+        --predicted-bg: var(--phase-period-soft);
+        --predicted-border: var(--phase-period-border);
+        --window-bg: var(--phase-luteal-soft);
+        --window-border: var(--phase-luteal-border);
+        --symptom-dot: var(--phase-fertile);
+        --symptom-soft: var(--phase-fertile-soft);
+        --spotting-color: #F0A35A;
         --warn-bg: #2B2214;
         --warn-border: #614C26;
         --warn-text: #F2D59B;
@@ -94,15 +156,39 @@
       --border: #382E33;
       --text: #F2ECEE;
       --text-muted: #AFA2A7;
-      --accent: #E07A91;
-      --accent-hover: #EB8FA4;
-      --accent-soft: #4A222D;
+
+      --phase-period: #E27A92;
+      --phase-period-hover: #EC8FA4;
+      --phase-period-soft: #3D1D27;
+      --phase-period-border: #C45C75;
+
+      --phase-follicular: #BEA1CF;
+      --phase-follicular-soft: #2A2031;
+      --phase-follicular-border: #7C5F8E;
+
+      --phase-fertile: #5CC0B5;
+      --phase-fertile-soft: #183431;
+      --phase-fertile-border: #3D8F86;
+
+      --phase-luteal: #DEA970;
+      --phase-luteal-soft: #2F2417;
+      --phase-luteal-border: #A87B49;
+
+      --phase-late: #EA7A77;
+      --phase-late-soft: #3B1E1E;
+
+      --accent: var(--phase-period);
+      --accent-hover: var(--phase-period-hover);
+      --accent-soft: var(--phase-period-soft);
       --accent-ink: #FAD3DC;
       --on-accent: #1B0D12;
-      --predicted-bg: #2A1F25;
-      --predicted-border: #A86375;
-      --symptom-dot: #5EB5AC;
-      --symptom-soft: #1E3533;
+      --predicted-bg: var(--phase-period-soft);
+      --predicted-border: var(--phase-period-border);
+      --window-bg: var(--phase-luteal-soft);
+      --window-border: var(--phase-luteal-border);
+      --symptom-dot: var(--phase-fertile);
+      --symptom-soft: var(--phase-fertile-soft);
+      --spotting-color: #F0A35A;
       --warn-bg: #2B2214;
       --warn-border: #614C26;
       --warn-text: #F2D59B;
@@ -231,7 +317,28 @@
     .main-container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 14px 16px calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px) + 28px);
+      padding: 6px 8px calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px) + 18px);
+    }
+
+    @media (min-width: 640px) {
+      .main-container {
+        padding: 12px 16px calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px) + 24px);
+      }
+    }
+
+    .view-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .view-title {
+        margin: 0 0 10px;
+        font-size: 20px;
+      }
     }
 
     .bottom-nav {
@@ -262,23 +369,76 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       color: var(--text-muted);
       font-size: 11px;
       font-weight: 500;
       white-space: nowrap;
-      transition: color 0.16s ease;
+      transition: color 0.16s ease, background-color 0.16s ease;
     }
 
     .nav-tab svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       stroke-width: 1.85;
     }
 
     .nav-tab.active {
       color: var(--accent);
       font-weight: 700;
+    }
+
+    @media (min-width: 900px) {
+      .main-container {
+        padding: 16px 20px 36px;
+      }
+
+      .bottom-nav {
+        top: 0;
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: auto;
+        height: var(--top-bar-h);
+        padding-bottom: 0;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-top: none;
+        z-index: 35;
+      }
+
+      .bottom-nav-inner {
+        height: 100%;
+        max-width: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-tab {
+        flex-direction: row;
+        gap: 7px;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 12px;
+        font-size: 13.5px;
+      }
+
+      .nav-tab svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .nav-tab:hover {
+        background-color: var(--surface-2);
+        color: var(--text);
+      }
+
+      .nav-tab.active {
+        background-color: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+      }
     }
 
     /* ==========================================================================
@@ -360,15 +520,25 @@
     }
 
     .banner {
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      margin-bottom: 8px;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      line-height: 1.6;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      min-height: 44px;
+    }
+
+    .banner-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .banner-copy strong {
+      font-weight: 700;
     }
 
     .banner-warn {
@@ -386,120 +556,418 @@
     .banner-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
+    .banner .btn-sm {
+      min-height: 44px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .banner .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      margin-inline-end: -6px;
+    }
+
     .disclaimer-box {
-      margin-top: 14px;
-      padding: 12px 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       background: var(--surface-2);
       border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .btn-ghost-danger {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ghost-danger:hover,
+    .btn-ghost-danger:focus-visible {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .day-status-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .day-log-summary {
+      padding-top: 10px;
+      margin-top: 2px;
+      border-top: 1px solid var(--border);
       font-size: 12.5px;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     /* ==========================================================================
-       5. بخش تقویم و کارت وضعیت
+       5. بخش تقویم و کارت حلقه چرخه (Cycle Ring Status Hero)
        ========================================================================== */
     .calendar-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (min-width: 900px) {
       .calendar-layout {
-        grid-template-columns: 1.35fr 0.95fr;
-        align-items: start;
+        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+        align-items: stretch;
+        gap: 14px;
       }
     }
 
     .status-hero {
-      background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+      background: linear-gradient(135deg, var(--hero-soft, var(--accent-soft)), var(--surface) 68%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .status-hero-text h1 {
-      margin: 0 0 4px;
-      font-size: 20px;
+    .status-hero.tone-period { --hero-soft: var(--phase-period-soft); --hero-tone: var(--phase-period); }
+    .status-hero.tone-follicular { --hero-soft: var(--phase-follicular-soft); --hero-tone: var(--phase-follicular); }
+    .status-hero.tone-fertile { --hero-soft: var(--phase-fertile-soft); --hero-tone: var(--phase-fertile); }
+    .status-hero.tone-luteal { --hero-soft: var(--phase-luteal-soft); --hero-tone: var(--phase-luteal); }
+    .status-hero.tone-late { --hero-soft: var(--phase-late-soft); --hero-tone: var(--phase-late); }
+    .status-hero.tone-neutral { --hero-soft: var(--surface-2); --hero-tone: var(--text-muted); }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .cycle-ring-wrap {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cycle-ring-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .cycle-ring-center {
+      position: absolute;
+      inset: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      line-height: 1.15;
+    }
+
+    .cycle-ring-day {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .cycle-ring-unit {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-details {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero-phase-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--hero-tone, var(--accent));
+      line-height: 1.3;
+    }
+
+    .hero-phase-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--hero-tone, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .hero-phase-meta {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .status-hero-text h2 {
+      margin: 0;
+      font-size: 15.5px;
       font-weight: 700;
       line-height: 1.35;
+      color: var(--text);
       text-wrap: balance;
     }
 
     .status-hero-text p {
-      margin: 0;
-      font-size: 13.5px;
+      margin: 2px 0 0;
+      font-size: 12px;
       color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .hero-actions .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 11px;
+    }
+
+    .hero-pms-row {
+      border-top: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+      padding-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .hero-pms-copy {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+      color: var(--text);
+    }
+
+    .hero-pms-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--phase-luteal);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .hero-pms-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: color-mix(in srgb, var(--phase-luteal-soft) 85%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--phase-luteal-border) 60%, transparent);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .hero-pms-btn:hover {
+      background: var(--phase-luteal-soft);
+    }
+
+    @media (min-width: 640px) {
+      .status-hero {
+        padding: 14px 18px;
+        margin-bottom: 12px;
+      }
+      .hero-main {
+        gap: 18px;
+      }
+      .cycle-ring-wrap {
+        width: 118px;
+        height: 118px;
+      }
+      .cycle-ring-day {
+        font-size: 21px;
+      }
+      .cycle-ring-unit {
+        font-size: 11px;
+      }
+      .status-hero-text h2 {
+        font-size: 18.5px;
+      }
+      .status-hero-text p {
+        font-size: 13px;
+      }
+      .hero-actions {
+        margin-top: 6px;
+      }
+      .hero-pms-row {
+        font-size: 12.5px;
+        padding-top: 9px;
+      }
+      .banner {
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        font-size: 12.5px;
+      }
+    }
+
+    .cal-card {
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .cal-card {
+        padding: 16px 18px;
+      }
     }
 
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .cal-month-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       margin: 0;
       text-align: center;
     }
 
+    @media (min-width: 640px) {
+      .cal-header {
+        margin-bottom: 10px;
+      }
+      .cal-month-title {
+        font-size: 16px;
+      }
+    }
+
     .cal-nav-group {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
 
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      margin-bottom: 6px;
+      gap: 2px;
+      margin-bottom: 3px;
       text-align: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .cal-weekdays span {
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
     .cal-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cal-row {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 2px;
+    }
+
+    .cal-gridcell {
+      display: flex;
+      min-width: 0;
+    }
+
+    @media (min-width: 480px) {
+      .cal-weekdays,
+      .cal-grid,
+      .cal-row {
+        gap: 4px;
+      }
+      .cal-weekdays {
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
     }
 
     .cal-cell {
       position: relative;
-      min-height: 48px;
-      border-radius: 12px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-height: 44px;
+      border-radius: 10px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 4px 2px;
-      font-size: 14px;
+      padding: 0;
+      line-height: 1;
+      font-size: 13.5px;
       font-weight: 500;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 480px) {
+      .cal-cell {
+        border-radius: 12px;
+        font-size: 14.5px;
+      }
     }
 
     .cal-cell:hover {
@@ -515,52 +983,70 @@
     }
 
     .cal-cell.is-period {
-      background-color: var(--accent);
+      background-color: var(--phase-period);
+      border-color: var(--phase-period);
       color: var(--on-accent);
       font-weight: 700;
     }
 
     .cal-cell.is-period.flow-light {
-      background-color: color-mix(in srgb, var(--accent) 68%, var(--surface));
+      background-color: color-mix(in srgb, var(--phase-period) 72%, var(--surface));
+      border-color: var(--phase-period);
       color: var(--on-accent);
     }
 
     .cal-cell.is-period.flow-heavy {
-      background-color: color-mix(in srgb, var(--accent) 82%, #3D0D1A);
+      background-color: color-mix(in srgb, var(--phase-period) 82%, #3D0D1A);
+      border-color: color-mix(in srgb, var(--phase-period) 90%, #3D0D1A);
       color: #FFFFFF;
     }
 
     .cal-cell.is-period:hover {
-      background-color: var(--accent-hover);
+      background-color: var(--phase-period-hover);
     }
 
+    /* پیش‌بینی دوره: رنگ نرم سرخ + راه‌راه مورب ملایم + خط‌چین ضخیم + نشانگر حلقه توخالی */
     .cal-cell.is-predicted {
       background-color: var(--predicted-bg);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0 4px,
+        color-mix(in srgb, var(--phase-period) 12%, transparent) 4px 7px
+      );
       border: 1.5px dashed var(--predicted-border);
       color: var(--accent-ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
+    /* بازه احتمالی شروع: رنگ نرم کهربایی (فاز لوتئال) + پس‌زمینه ساده + حاشیه نقطه‌چین + خط کوتاه افقی */
     .cal-cell.is-pred-window {
-      background-color: color-mix(in srgb, var(--predicted-bg) 52%, transparent);
-      border: 1px dashed color-mix(in srgb, var(--predicted-border) 62%, transparent);
+      background-color: var(--window-bg);
+      border: 1.5px dotted var(--window-border);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* باروری احتمالی و تخمک‌گذاری: رنگ نرم فیروزه‌ای + حاشیه پیوسته / لوزی */
+    .cal-cell.is-fertile {
+      background-color: var(--phase-fertile-soft);
+      border: 1.5px solid var(--phase-fertile-border);
       color: var(--text);
     }
 
-    .cal-cell.is-fertile {
-      background-color: var(--symptom-soft);
-      border: 1px solid color-mix(in srgb, var(--symptom-dot) 38%, transparent);
-    }
-
     .cal-cell.is-ovulation {
-      background-color: var(--symptom-soft);
-      border: 1.5px dashed var(--symptom-dot);
+      background-color: color-mix(in srgb, var(--phase-fertile) 18%, var(--surface));
+      border: 2px solid var(--phase-fertile);
+      color: var(--text);
       font-weight: 700;
     }
 
     .cal-cell.is-today {
       box-shadow: inset 0 0 0 2px var(--today-ring);
-      font-weight: 700;
+      font-weight: 800;
+    }
+
+    .cal-cell.is-today.is-period {
+      box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3.5px var(--today-ring);
     }
 
     .cal-cell.is-selected:not(.is-period) {
@@ -574,25 +1060,31 @@
     }
 
     .cal-dots {
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      right: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 3px;
       height: 6px;
+      pointer-events: none;
     }
 
     .dot-log {
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background-color: var(--symptom-dot);
+      background-color: var(--phase-follicular);
     }
 
     .dot-spotting {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: #D97706;
+      width: 5px;
+      height: 5px;
+      border-radius: 1.5px;
+      transform: rotate(45deg);
+      background-color: var(--spotting-color);
     }
 
     .cal-cell.is-period .dot-log {
@@ -601,54 +1093,107 @@
     }
 
     .dot-pred {
-      width: 4px;
-      height: 4px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      border: 1.2px solid var(--accent-ink);
+      border: 1.5px solid var(--phase-period);
+    }
+
+    .dot-window {
+      width: 9px;
+      height: 2.5px;
+      border-radius: 99px;
+      background-color: var(--phase-luteal);
+    }
+
+    .dot-ovulation {
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      background-color: var(--phase-fertile);
     }
 
     .cal-legend {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin-top: 14px;
-      padding-top: 12px;
+      gap: 8px 12px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .legend-swatch {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border-radius: 4px;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .legend-period {
-      background: var(--accent);
+      background: var(--phase-period);
     }
 
     .legend-predicted {
-      background: var(--predicted-bg);
+      background-color: var(--predicted-bg);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0 2.5px,
+        color-mix(in srgb, var(--phase-period) 16%, transparent) 2.5px 5px
+      );
       border: 1.5px dashed var(--predicted-border);
     }
 
+    .legend-predicted::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      border: 1.2px solid var(--phase-period);
+    }
+
     .legend-window {
-      background: color-mix(in srgb, var(--predicted-bg) 52%, transparent);
-      border: 1px dashed color-mix(in srgb, var(--predicted-border) 62%, transparent);
+      background: var(--window-bg);
+      border: 1.5px dotted var(--window-border);
+    }
+
+    .legend-window::after {
+      content: "";
+      width: 7px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--phase-luteal);
     }
 
     .legend-fertile {
-      background: var(--symptom-soft);
-      border: 1.5px dashed var(--symptom-dot);
+      background: var(--phase-fertile-soft);
+      border: 1.5px solid var(--phase-fertile-border);
+    }
+
+    .legend-ovulation {
+      background: color-mix(in srgb, var(--phase-fertile) 18%, var(--surface));
+      border: 1.5px solid var(--phase-fertile);
+    }
+
+    .legend-ovulation::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      background: var(--phase-fertile);
     }
 
     .legend-today {
@@ -656,17 +1201,18 @@
     }
 
     .legend-log {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--symptom-dot);
+      background: var(--phase-follicular);
     }
 
     .legend-spotting {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #D97706;
+      width: 7px;
+      height: 7px;
+      border-radius: 1.5px;
+      transform: rotate(45deg);
+      background: var(--spotting-color);
     }
 
     .desktop-day-panel {
@@ -675,7 +1221,12 @@
 
     @media (min-width: 900px) {
       .desktop-day-panel {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        padding: 16px 18px;
+      }
+      .cal-card .cal-legend {
+        margin-top: auto;
       }
     }
 
@@ -685,13 +1236,28 @@
     .log-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 10px;
+    }
+
+    .log-card {
+      padding: 14px 16px;
+    }
+
+    .log-date-card {
+      padding: 10px 12px;
+    }
+
+    .log-block + .log-block {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     @media (min-width: 900px) {
       .log-grid {
         grid-template-columns: 1fr 1fr;
-        align-items: start;
+        align-items: stretch;
+        gap: 12px;
       }
       .log-date-card {
         grid-column: 1 / -1;
@@ -702,30 +1268,48 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .date-switcher-title {
       text-align: center;
       flex: 1;
-      min-width: 170px;
+      min-width: 0;
     }
 
     .date-switcher-title strong {
       display: block;
-      font-size: 16px;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .date-switcher-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .date-switcher-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .flow-options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
     }
 
     .option-card {
-      min-height: 54px;
-      padding: 8px 6px;
+      min-height: 66px;
+      padding: 8px 3px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--bg);
@@ -733,10 +1317,32 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 13px;
+      gap: 5px;
+      font-size: 12px;
       font-weight: 500;
       transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .flow-chip-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .option-card[data-flow="spotting"] .flow-chip-icon {
+      color: var(--spotting-color);
+    }
+
+    .option-card[data-flow="light"] .flow-chip-icon,
+    .option-card[data-flow="medium"] .flow-chip-icon,
+    .option-card[data-flow="heavy"] .flow-chip-icon {
+      color: var(--phase-period);
     }
 
     .option-card[aria-pressed="true"] {
@@ -746,24 +1352,41 @@
       font-weight: 700;
     }
 
+    .option-card[aria-pressed="true"] .flow-chip-icon {
+      background: var(--surface);
+    }
+
     .chips-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .chip-btn {
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 6px 8px 6px 12px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--bg);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chip-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .chip-btn[aria-pressed="true"] {
@@ -773,6 +1396,10 @@
       font-weight: 600;
     }
 
+    .chip-btn[aria-pressed="true"] .chip-icon {
+      background: var(--surface);
+    }
+
     .mood-options {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -780,8 +1407,8 @@
     }
 
     .mood-btn {
-      min-height: 62px;
-      padding: 8px 4px;
+      min-height: 66px;
+      padding: 8px 3px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--bg);
@@ -789,13 +1416,21 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 11.5px;
       font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .mood-btn .emoji {
-      font-size: 22px;
+    .mood-icon-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
       line-height: 1;
     }
 
@@ -806,18 +1441,22 @@
       font-weight: 700;
     }
 
+    .mood-btn[aria-pressed="true"] .mood-icon-chip {
+      background: var(--surface);
+    }
+
     .field-textarea, .field-input {
       width: 100%;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--bg);
-      padding: 12px 14px;
+      padding: 10px 12px;
       line-height: 1.6;
       transition: border-color 0.15s ease;
     }
 
     .field-textarea {
-      min-height: 104px;
+      min-height: 82px;
       resize: vertical;
     }
 
@@ -826,10 +1465,9 @@
     }
 
     .save-status {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--symptom-dot);
       font-weight: 600;
-      min-height: 20px;
     }
 
     /* ==========================================================================
@@ -837,14 +1475,14 @@
        ========================================================================== */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 640px) {
       .kpi-grid {
-        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
       }
     }
 
@@ -852,31 +1490,48 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 12px 10px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-card {
+        padding: 16px;
+      }
     }
 
     .kpi-label {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .kpi-value {
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.2;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-label {
+        font-size: 12.5px;
+      }
+      .kpi-value {
+        font-size: 24px;
+      }
     }
 
     .kpi-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
+      line-height: 1.4;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (min-width: 900px) {
@@ -907,9 +1562,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 0;
+      gap: 8px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
+    }
+
+    .history-item:first-child {
+      padding-top: 2px;
     }
 
     .history-item:last-child {
@@ -919,50 +1578,59 @@
 
     .history-dates {
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .history-meta {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
     .insights-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .insights-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
     }
 
     .insight-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 6px 8px;
+      min-width: 0;
+      border-inline-end: 1px solid var(--border);
+    }
+
+    .insight-item:first-child {
+      padding-inline-start: 2px;
+    }
+
+    .insight-item:last-child {
+      border-inline-end: none;
+      padding-inline-end: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .insight-item {
+        padding: 6px 14px;
+      }
     }
 
     .insight-label {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .insight-value {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .insight-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
+      line-height: 1.35;
     }
 
     .sym-bars {
@@ -1023,19 +1691,79 @@
     }
 
     /* ==========================================================================
-       8. تب تنظیمات (Settings)
+       8. تب تنظیمات (Settings - آکاردئون فشرده)
        ========================================================================== */
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 8px;
     }
 
     @media (min-width: 900px) {
       .settings-grid {
         grid-template-columns: 1fr 1fr;
         align-items: start;
+        gap: 10px;
       }
+    }
+
+    .settings-acc {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .settings-acc + .settings-acc {
+      margin-top: 0;
+    }
+
+    .settings-acc-summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .settings-acc-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .settings-acc-summary:hover {
+      background-color: var(--surface-2);
+    }
+
+    .settings-acc-summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: var(--radius-lg);
+    }
+
+    .settings-acc-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .settings-acc-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .settings-acc[open] .settings-acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .settings-acc-body {
+      padding: 2px 16px 14px;
+      border-top: 1px solid var(--border);
     }
 
     .segmented {
@@ -1070,13 +1798,13 @@
     .setting-row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 12px 0;
+      gap: 6px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
     }
 
     .setting-row:first-of-type {
-      padding-top: 0;
+      padding-top: 8px;
     }
 
     .setting-row:last-of-type {
@@ -1103,12 +1831,14 @@
       align-items: flex-end;
       justify-content: center;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.18s ease;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
     }
 
     .backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -1266,6 +1996,12 @@
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
+    @media (min-width: 900px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -1385,13 +2121,44 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 10px;
     }
 
     .auth-brand img {
       width: 52px;
       height: 52px;
       border-radius: 14px;
+    }
+
+    .auth-disclosure {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .btn-google {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+    }
+
+    .btn-google:hover {
+      background: var(--surface-2);
+      border-color: var(--text-muted);
+    }
+
+    .btn-guest {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px dashed var(--border);
+      font-weight: 600;
+    }
+
+    .btn-guest:hover {
+      background: var(--surface-2);
+      border-style: solid;
     }
 
     .auth-tabs {
@@ -1404,7 +2171,7 @@
     }
 
     .auth-tabs button {
-      min-height: 40px;
+      min-height: 44px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 14px;
@@ -1431,18 +2198,20 @@
     }
 
     .pass-wrap .field-input {
-      padding-left: 64px;
+      min-height: 48px;
+      padding-left: 68px;
     }
 
     .pass-toggle {
       position: absolute;
-      left: 8px;
-      min-height: 32px;
+      left: 2px;
+      min-height: 44px;
+      min-width: 44px;
       padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text);
       background: var(--surface-2);
     }
 
@@ -1469,12 +2238,6 @@
       background: var(--border);
     }
 
-    .banner-pms {
-      background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface));
-      border-color: var(--predicted-border);
-      color: var(--text);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.001ms !important;
@@ -1488,8 +2251,7 @@
   <header class="app-header">
     <div class="app-header-inner">
       <div class="brand">
-        <img src="./icon.svg" alt="." />
-        <span>.</span>
+        <img src="./icon.svg" alt="نشان برنامه" />
       </div>
       <div class="header-actions">
         <button type="button" class="icon-btn" id="themeQuickToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
@@ -1501,50 +2263,60 @@
 
   <!-- محتوای اصلی صفحات -->
   <main class="main-container" id="mainContainer">
-    <!-- بنر تأیید ایمیل برای فعال‌سازی همگام‌سازی ابری -->
-    <div class="banner banner-info hidden no-print" id="emailVerifyBanner" role="status">
-      <div>
-        <strong>یه قدم تا همگام‌سازی ابری:</strong>
-        <span id="emailVerifyText">لینک تأیید رو به ایمیلت فرستادیم. هر وقت روش زدی، «تأیید کردم» رو بزن تا اطلاعاتت توی ابر هم ذخیره بشه (تا اون موقع همین‌جا روی گوشیت امنه).</span>
+    <!-- جایگاه تک‌بنر فشرده (همیشه حداکثر یک بنر هم‌زمان نمایش داده می‌شود) -->
+    <div id="activeBannerHost" class="no-print">
+      <!-- بنر تأیید ایمیل برای فعال‌سازی همگام‌سازی ابری -->
+      <div class="banner banner-info hidden no-print" id="emailVerifyBanner" role="status">
+        <div class="banner-copy">
+          <strong>تأیید ایمیل:</strong>
+          <span id="emailVerifyText">روی لینک ایمیلت زدی؟ تأیید رو بزن تا همگام‌سازی ابری فعال شه.</span>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="checkEmailVerifyBtn">تأیید کردم</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="resendEmailVerifyBtn">دوباره بفرست</button>
+        </div>
       </div>
-      <div class="banner-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="checkEmailVerifyBtn">تأیید کردم</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="resendEmailVerifyBtn">دوباره بفرست</button>
-      </div>
-    </div>
 
-    <!-- بنر افزودن به صفحه اصلی گوشی -->
-    <div class="banner banner-info hidden no-print" id="installPhoneBanner" role="status">
-      <div>
-        <strong>بذارش روی صفحه گوشیت:</strong>
-        <span>اینجوری همیشه مثل یه اپ مستقل با یه آیکون شیک و محرمانه کنارت هست و حتی بدون اینترنت هم باز می‌شه.</span>
+      <!-- بنر نکته چرخه نامنظم -->
+      <div id="irregularCycleBanner" class="banner banner-warn hidden no-print" role="status">
+        <div class="banner-copy" id="irregularCycleText"></div>
+        <div class="banner-actions">
+          <button type="button" class="icon-btn" id="bannerDismissIrregularBtn" aria-label="بستن نکته چرخه">✕</button>
+        </div>
       </div>
-      <div class="banner-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="bannerInstallPhoneBtn">اضافه کن</button>
-        <button type="button" class="icon-btn" id="bannerDismissInstallBtn" aria-label="بستن پیشنهاد نصب">✕</button>
-      </div>
-    </div>
 
-    <!-- بنر یادآوری پشتیبان‌گیری (بیش از ۳۰ روز یا بدون پشتیبان) -->
-    <div class="banner banner-warn hidden no-print" id="backupReminderBanner" role="status">
-      <div>
-        <strong>یادت نره بکاپ بگیری:</strong>
-        <span id="backupReminderText">مدتیه نسخه پشتیبان نگرفتی؛ یه فایل بکاپ ذخیره کن تا خیالت از اطلاعاتت همیشه راحت باشه.</span>
+      <!-- بنر یادآوری پشتیبان‌گیری -->
+      <div class="banner banner-warn hidden no-print" id="backupReminderBanner" role="status">
+        <div class="banner-copy">
+          <strong>یادت نره بکاپ بگیری:</strong>
+          <span id="backupReminderText">مدتیه نسخه پشتیبان نگرفتی.</span>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="bannerGoBackupBtn">بکاپ</button>
+          <button type="button" class="icon-btn" id="bannerDismissBtn" aria-label="بستن یادآوری">✕</button>
+        </div>
       </div>
-      <div class="banner-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="bannerGoBackupBtn">بکاپ بگیر</button>
-        <button type="button" class="icon-btn" id="bannerDismissBtn" aria-label="بستن یادآوری">✕</button>
+
+      <!-- بنر افزودن به صفحه اصلی گوشی -->
+      <div class="banner banner-info hidden no-print" id="installPhoneBanner" role="status">
+        <div class="banner-copy">
+          <strong>بذارش روی گوشیت:</strong>
+          <span>دسترسی سریع و آفلاین با آیکون مستقل.</span>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="bannerInstallPhoneBtn">نصب</button>
+          <button type="button" class="icon-btn" id="bannerDismissInstallBtn" aria-label="بستن پیشنهاد نصب">✕</button>
+        </div>
       </div>
     </div>
 
     <!-- نمای ۱: تقویم -->
-    <section id="viewCalendar" aria-label="تقویم">
+    <section id="viewCalendar" aria-labelledby="viewCalendarHeading">
+      <h1 class="view-title" id="viewCalendarHeading">تقویم چرخه</h1>
       <div class="status-hero" id="statusHero"></div>
-      <div id="irregularCycleBanner" class="banner banner-warn hidden"></div>
-      <div id="pmsRadarBanner" class="banner banner-pms hidden"></div>
 
       <div class="calendar-layout">
-        <div class="card">
+        <div class="card cal-card">
           <div class="cal-header">
             <div class="cal-nav-group">
               <button type="button" class="icon-btn" id="prevMonthBtn" aria-label="ماه قبل">
@@ -1554,18 +2326,21 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
               </button>
             </div>
-            <h2 class="cal-month-title tabular" id="calMonthTitle"></h2>
+            <h2 class="cal-month-title" id="calMonthTitle"></h2>
             <button type="button" class="btn btn-secondary btn-sm" id="goTodayBtn">امروز</button>
           </div>
 
-          <div class="cal-weekdays" id="calWeekdays"></div>
-          <div class="cal-grid tabular" id="calGrid" role="grid"></div>
+          <div role="grid" aria-labelledby="calMonthTitle">
+            <div class="cal-weekdays" id="calWeekdays" role="row"></div>
+            <div class="cal-grid" id="calGrid" role="rowgroup"></div>
+          </div>
 
           <div class="cal-legend">
             <span class="legend-item"><span class="legend-swatch legend-period"></span>روز دوره</span>
             <span class="legend-item"><span class="legend-swatch legend-predicted"></span>پیش‌بینی دوره</span>
             <span class="legend-item hidden" id="legendWindowItem"><span class="legend-swatch legend-window"></span>بازه احتمالی شروع</span>
-            <span class="legend-item hidden" id="legendFertileItem"><span class="legend-swatch legend-fertile"></span>بازه باروری احتمالی</span>
+            <span class="legend-item hidden" id="legendFertileItem"><span class="legend-swatch legend-fertile"></span>بازه باروری</span>
+            <span class="legend-item hidden" id="legendOvulationItem"><span class="legend-swatch legend-ovulation"></span>تخمک‌گذاری تخمینی</span>
             <span class="legend-item"><span class="legend-swatch legend-today"></span>امروز</span>
             <span class="legend-item"><span class="legend-spotting"></span>لکه‌بینی</span>
             <span class="legend-item"><span class="legend-log"></span>علائم / یادداشت</span>
@@ -1577,278 +2352,309 @@
       </div>
 
       <div class="disclaimer-box">
-        <strong>یه یادآوری دوستانه:</strong> این تاریخ‌ها از روی دوره‌های قبلی خودت حساب می‌شن و یه تخمین کمکی‌ان؛ پس برای پیشگیری از بارداری یا تصمیم‌های پزشکی روشون حساب نکن.
+        <strong>یادآوری:</strong> این تاریخ‌ها از روی دوره‌های قبلی خودت تخمین زده می‌شن و جایگزین پیشگیری یا نظر پزشک نیستن.
       </div>
     </section>
 
     <!-- نمای ۲: ثبت روزانه -->
-    <section id="viewLog" class="hidden" aria-label="ثبت روزانه">
+    <section id="viewLog" class="hidden" aria-labelledby="viewLogHeading">
+      <h1 class="view-title" id="viewLogHeading">ثبت روزانه</h1>
       <div class="log-grid">
         <div class="card log-date-card">
           <div class="date-switcher">
             <button type="button" class="icon-btn" id="logPrevDayBtn" aria-label="روز قبل">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <div class="date-switcher-title tabular">
+            <div class="date-switcher-title">
               <strong id="logDatePrimary"></strong>
-              <span class="muted" id="logDateSecondary"></span>
+              <div class="date-switcher-sub">
+                <span id="logDateSecondary"></span>
+                <span class="save-status hidden" id="logSaveStatus"></span>
+              </div>
             </div>
             <button type="button" class="icon-btn" id="logNextDayBtn" aria-label="روز بعد">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
-            <button type="button" class="btn btn-secondary btn-sm" id="logGoTodayBtn">امروز</button>
+            <div class="date-switcher-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="logGoTodayBtn">امروز</button>
+              <button type="button" class="btn-ghost-danger hidden" id="clearDayLogBtn" aria-label="پاک کردن ثبت امروز" title="پاک کردن ثبت امروز">پاک</button>
+            </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;">
-            <span class="save-status" id="logSaveStatus"></span>
-            <button type="button" class="btn btn-secondary btn-sm hidden" id="clearDayLogBtn">پاک کردن ثبت امروز</button>
+        </div>
+
+        <div class="card log-card">
+          <div class="log-block">
+            <h2 class="section-title">شدت خونریزی</h2>
+            <div class="flow-options" id="flowOptions"></div>
+          </div>
+
+          <div class="log-block">
+            <h2 class="section-title">حالت روحی</h2>
+            <div class="mood-options" id="moodOptions"></div>
           </div>
         </div>
 
-        <div class="card">
-          <h2 class="section-title">شدت خونریزی چقدره؟</h2>
-          <div class="flow-options" id="flowOptions"></div>
-        </div>
-
-        <div class="card">
-          <h2 class="section-title">امروز چه حالی داری؟</h2>
-          <div class="mood-options" id="moodOptions"></div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-            <h2 class="section-title" style="margin:0;">علائم و حس‌وحال جسمی</h2>
-            <button type="button" class="btn btn-secondary btn-sm" id="addCustomSymptomBtn">+ برچسب خودت رو بساز</button>
+        <div class="card log-card">
+          <div class="log-block">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <h2 class="section-title" style="margin:0;">علائم جسمی</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="addCustomSymptomBtn">+ برچسب جدید</button>
+            </div>
+            <div class="chips-wrap" id="symptomChips"></div>
           </div>
-          <div class="chips-wrap" id="symptomChips"></div>
-        </div>
 
-        <div class="card">
-          <h2 class="section-title">یادداشت برای خودت</h2>
-          <textarea class="field-textarea" id="logNoteInput" placeholder="اگه نکته‌ای، حسی یا یادآوری‌ای هست اینجا برای خودت بنویس..."></textarea>
+          <div class="log-block">
+            <h2 class="section-title">یادداشت</h2>
+            <textarea class="field-textarea" id="logNoteInput" placeholder="اگه نکته‌ای، حسی یا یادآوری‌ای هست بنویس..."></textarea>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- نمای ۳: آمار -->
-    <section id="viewStats" class="hidden" aria-label="آمار چرخه">
+    <section id="viewStats" class="hidden" aria-labelledby="viewStatsHeading">
+      <h1 class="view-title" id="viewStatsHeading">آمار چرخه</h1>
       <div class="print-only">
-        <h1 style="margin:0 0 4px;font-size:18px;">خلاصه وضعیت چرخه قاعدگی</h1>
         <p class="muted" id="printGeneratedDate" style="margin:0;"></p>
       </div>
 
       <div class="kpi-grid" id="statsKpis"></div>
       <div id="statsIrregularBanner" class="banner banner-warn hidden"></div>
 
-      <!-- بخش تحلیل چرخه: طولانی‌ترین، کوتاه‌ترین و پرتکرارترین علامت -->
-      <div class="card" id="statsInsightsCard" style="margin-bottom:14px;"></div>
+      <!-- بخش تحلیل چرخه: رکوردهای فشرده و علائم -->
+      <div class="card" id="statsInsightsCard" style="margin-bottom:12px;padding:14px 16px;"></div>
 
       <div class="stats-grid">
         <div class="card">
-          <h2 class="section-title">نمودار چرخه‌های اخیرت (روز)</h2>
+          <h2 class="section-title">روند چرخه‌های اخیر</h2>
           <div class="chart-wrap" id="cycleChartContainer"></div>
         </div>
 
         <div class="card">
-          <h2 class="section-title">تاریخچه دوره‌هات</h2>
+          <h2 class="section-title">تاریخچه دوره‌ها</h2>
           <div id="cycleHistoryContainer"></div>
         </div>
       </div>
 
-      <div class="card no-print" style="margin-top:14px;">
-        <h2 class="section-title">گزارش آماده برای پزشک</h2>
-        <p class="muted" style="margin:0 0 12px;">اگه خواستی پیش پزشک بری، می‌تونی خلاصه ۶ تا ۱۲ چرخه اخیر و علائمت رو با یه کلیک کپی کنی یا خروجی بگیری.</p>
+      <div class="card no-print" style="margin-top:12px;">
+        <h2 class="section-title">گزارش پزشک</h2>
+        <p class="muted" style="margin:0 0 10px;">خلاصه ۶ تا ۱۲ چرخه اخیر و علائمت رو با یه کلیک کپی کن یا PDF بگیر.</p>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary btn-sm" id="copyDoctorSummaryBtn">کپی گزارش برای پزشک</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="printDoctorSummaryBtn">چاپ / ذخیره PDF</button>
+          <button type="button" class="btn btn-primary btn-sm" id="copyDoctorSummaryBtn">کپی گزارش</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="printDoctorSummaryBtn">چاپ / PDF</button>
         </div>
       </div>
 
       <div class="disclaimer-box">
-        <strong>یادت باشه:</strong> این آمارها فقط از روی داده‌های خودت حساب می‌شن و یه تخمین کمکی هستن؛ پس جایگزین نظر پزشک یا روش پیشگیری نیستن.
+        <strong>یادآوری:</strong> این آمارها فقط از روی داده‌های خودت حساب می‌شن و جایگزین نظر پزشک نیستن.
       </div>
     </section>
 
     <!-- نمای ۴: تنظیمات -->
-    <section id="viewSettings" class="hidden" aria-label="تنظیمات و پشتیبان">
+    <section id="viewSettings" class="hidden" aria-labelledby="viewSettingsHeading">
+      <h1 class="view-title" id="viewSettingsHeading">تنظیمات</h1>
       <div class="settings-grid">
-        <div class="card">
-          <h2 class="section-title">ظاهر و تقویم</h2>
-          <div class="setting-row">
-            <div>
-              <strong>نوع تقویم</strong>
-              <div class="muted">پیش‌فرض تقویم شمسی و شروع هفته از شنبه است.</div>
+        <details class="card settings-acc" open>
+          <summary class="settings-acc-summary">
+            <h2 class="settings-acc-title">تقویم و ظاهر</h2>
+            <svg class="settings-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="settings-acc-body">
+            <div class="setting-row">
+              <div>
+                <strong>نوع تقویم</strong>
+                <div class="muted">پیش‌فرض تقویم شمسی و شروع هفته از شنبه است.</div>
+              </div>
+              <div class="segmented" role="group" aria-label="انتخاب تقویم">
+                <button type="button" id="setCalJalali" data-cal="jalali">شمسی</button>
+                <button type="button" id="setCalGregorian" data-cal="gregorian">میلادی</button>
+              </div>
             </div>
-            <div class="segmented" role="group" aria-label="انتخاب تقویم">
-              <button type="button" id="setCalJalali" data-cal="jalali">شمسی</button>
-              <button type="button" id="setCalGregorian" data-cal="gregorian">میلادی</button>
-            </div>
-          </div>
 
-          <div class="setting-row">
-            <div>
-              <strong>تم برنامه</strong>
-              <div class="muted">می‌تونی بذاری با گوشی هماهنگ باشه یا خودت روشن و تاریکش کنی.</div>
+            <div class="setting-row">
+              <div>
+                <strong>تم برنامه</strong>
+                <div class="muted">هماهنگ با گوشی یا انتخاب دستی روشن و تاریک.</div>
+              </div>
+              <div class="segmented" role="group" aria-label="انتخاب تم">
+                <button type="button" id="setThemeSystem" data-theme-opt="system">سیستم</button>
+                <button type="button" id="setThemeLight" data-theme-opt="light">روشن</button>
+                <button type="button" id="setThemeDark" data-theme-opt="dark">تاریک</button>
+              </div>
             </div>
-            <div class="segmented" role="group" aria-label="انتخاب تم">
-              <button type="button" id="setThemeSystem" data-theme-opt="system">سیستم</button>
-              <button type="button" id="setThemeLight" data-theme-opt="light">روشن</button>
-              <button type="button" id="setThemeDark" data-theme-opt="dark">تاریک</button>
-            </div>
-          </div>
 
-          <div class="setting-row">
-            <div>
-              <strong>نشون دادن بازه باروری احتمالی</strong>
-              <div class="muted">روزهای تخمینی باروری و تخمک‌گذاری رو روی تقویم نشون بده (فقط برای آگاهی خودته و ابزار پیشگیری نیست).</div>
+            <div class="setting-row">
+              <div>
+                <strong>بازه باروری احتمالی</strong>
+                <div class="muted">نمایش روزهای تخمینی باروری روی تقویم (ابزار پیشگیری نیست).</div>
+              </div>
+              <div class="segmented" role="group" aria-label="نمایش بازه باروری">
+                <button type="button" id="setFertileOff" data-fertile="off">خاموش</button>
+                <button type="button" id="setFertileOn" data-fertile="on">روشن</button>
+              </div>
             </div>
-            <div class="segmented" role="group" aria-label="نمایش بازه باروری">
-              <button type="button" id="setFertileOff" data-fertile="off">خاموش</button>
-              <button type="button" id="setFertileOn" data-fertile="on">روشن</button>
-            </div>
-          </div>
 
-          <div class="setting-row hidden" id="customSymptomsManageRow">
-            <div>
-              <strong>برچسب‌های خودت</strong>
-              <div class="muted">برچسب‌هایی که خودت به ثبت روزانه اضافه کردی.</div>
+            <div class="setting-row hidden" id="customSymptomsManageRow">
+              <div>
+                <strong>برچسب‌های خودت</strong>
+                <div class="muted">برچسب‌هایی که به ثبت روزانه اضافه کردی.</div>
+              </div>
+              <div class="chips-wrap" id="customSymptomsManageList"></div>
             </div>
-            <div class="chips-wrap" id="customSymptomsManageList"></div>
-          </div>
 
-          <div class="setting-row">
-            <div>
-              <strong>اطلاعات پایه چرخه‌ت</strong>
-              <div class="muted" id="profileSummaryText">چرخه معمول: ۲۸ روز · مدت دوره: ۵ روز</div>
+            <div class="setting-row">
+              <div>
+                <strong>اطلاعات پایه چرخه</strong>
+                <div class="muted" id="profileSummaryText">چرخه معمول: ۲۸ روز · مدت دوره: ۵ روز</div>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary btn-sm" id="openOnboardingBtn">ویرایش اطلاعات پایه</button>
+              </div>
             </div>
-            <div>
-              <button type="button" class="btn btn-secondary btn-sm" id="openOnboardingBtn">ویرایش اطلاعات پایه</button>
-            </div>
-          </div>
 
-          <div class="setting-row" id="pwaInstallRow">
-            <div>
-              <strong>گذاشتن اپ روی صفحه گوشی</strong>
-              <div class="muted" id="pwaInstallHint">برای دسترسی سریع‌تر و آفلاین، یه آیکون شیک و محرمانه روی صفحه گوشیت بساز.</div>
-            </div>
-            <div>
-              <button type="button" class="btn btn-primary btn-sm" id="pwaInstallBtn">افزودن به صفحه گوشی</button>
+            <div class="setting-row" id="pwaInstallRow">
+              <div>
+                <strong>نصب روی صفحه گوشی</strong>
+                <div class="muted" id="pwaInstallHint">دسترسی سریع و آفلاین با آیکون مستقل.</div>
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary btn-sm" id="pwaInstallBtn">افزودن به صفحه گوشی</button>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <h2 class="section-title">حساب کاربری و ذخیره ابری</h2>
-          <div class="setting-row">
-            <div>
-              <strong id="accountStatusTitle">وضعیت حساب کاربری</strong>
-              <div class="muted" id="accountStatusText">فعلاً بدون حساب استفاده می‌کنی؛ اطلاعاتت فقط روی همین گوشی ذخیره می‌شن.</div>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" id="openAuthFromSettingsBtn">ورود / ثبت‌نام با ایمیل</button>
-              <button type="button" class="btn btn-secondary btn-sm hidden" id="syncNowBtn">همگام‌سازی الان</button>
-              <button type="button" class="btn btn-danger btn-sm hidden" id="logoutBtn">خروج از حساب</button>
+        <details class="card settings-acc">
+          <summary class="settings-acc-summary">
+            <h2 class="settings-acc-title">حساب و همگام‌سازی</h2>
+            <svg class="settings-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="settings-acc-body">
+            <div class="setting-row">
+              <div>
+                <strong id="accountStatusTitle">وضعیت حساب کاربری</strong>
+                <div class="muted" id="accountStatusText">فعلاً بدون حساب استفاده می‌کنی؛ اطلاعاتت روی همین دستگاه می‌مونه.</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="openAuthFromSettingsBtn">ورود / ساخت حساب</button>
+                <button type="button" class="btn btn-secondary btn-sm hidden" id="syncNowBtn">همگام‌سازی الان</button>
+                <button type="button" class="btn btn-danger btn-sm hidden" id="logoutBtn">خروج از حساب</button>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <h2 class="section-title">امنیت و قفل ۴ رقمی</h2>
-          <div class="setting-row">
-            <div>
-              <strong>قفل موقع باز کردن اپ</strong>
-              <div class="muted" id="pinStatusText">غیرفعاله.</div>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-secondary btn-sm" id="setupPinBtn">تنظیم پین ۴ رقمی</button>
-              <button type="button" class="btn btn-danger btn-sm hidden" id="removePinBtn">حذف پین</button>
-            </div>
-            <div class="disclaimer-box" style="margin-top:6px;">
-              این پین فقط جلوی باز شدن اتفاقی برنامه رو می‌گیره و اطلاعات مرورگر رو رمزنگاری نمی‌کنه.
+        <details class="card settings-acc">
+          <summary class="settings-acc-summary">
+            <h2 class="settings-acc-title">قفل ۴ رقمی</h2>
+            <svg class="settings-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="settings-acc-body">
+            <div class="setting-row">
+              <div>
+                <strong>قفل موقع باز کردن اپ</strong>
+                <div class="muted" id="pinStatusText">غیرفعاله.</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="setupPinBtn">تنظیم پین ۴ رقمی</button>
+                <button type="button" class="btn btn-danger btn-sm hidden" id="removePinBtn">حذف پین</button>
+              </div>
+              <div class="muted" style="font-size:12px;">این پین فقط جلوی باز شدن اتفاقی برنامه رو می‌گیره و اطلاعات مرورگر رو رمزنگاری نمی‌کنه.</div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <h2 class="section-title">بکاپ و بازیابی</h2>
-          <div class="setting-row">
-            <div>
-              <strong>گرفتن نسخه پشتیبان</strong>
-              <div class="muted" id="lastBackupStatus">هنوز بکاپ نگرفتی.</div>
+        <details class="card settings-acc">
+          <summary class="settings-acc-summary">
+            <h2 class="settings-acc-title">بکاپ و بازیابی</h2>
+            <svg class="settings-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="settings-acc-body">
+            <div class="setting-row">
+              <div>
+                <strong>گرفتن نسخه پشتیبان</strong>
+                <div class="muted" id="lastBackupStatus">هنوز بکاپ نگرفتی.</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="downloadBackupBtn">دانلود فایل JSON</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyBackupCodeBtn">کپی کد پشتیبان</button>
+              </div>
             </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" id="downloadBackupBtn">دانلود فایل JSON</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="copyBackupCodeBtn">کپی کد پشتیبان</button>
-            </div>
-          </div>
 
-          <div class="setting-row">
-            <div>
-              <strong>برگردوندن اطلاعات</strong>
-              <div class="muted">فایل JSON بکاپت رو انتخاب کن یا کد پشتیبان رو اینجا پیست کن.</div>
-            </div>
-            <textarea class="field-textarea" id="restoreTextInput" style="min-height:84px;" placeholder="کد پشتیبان رو اینجا بذار..."></textarea>
-            <div class="btn-row">
-              <button type="button" class="btn btn-secondary btn-sm" id="restoreFromTextBtn">بررسی و بازیابی از متن</button>
-              <label class="btn btn-secondary btn-sm" for="restoreFileInput" style="cursor:pointer;">
-                انتخاب فایل JSON
-                <input type="file" id="restoreFileInput" accept=".json,application/json,text/plain" class="sr-only" />
-              </label>
+            <div class="setting-row">
+              <div>
+                <strong>برگردوندن اطلاعات</strong>
+                <div class="muted">فایل JSON بکاپت رو انتخاب کن یا کد پشتیبان رو اینجا پیست کن.</div>
+              </div>
+              <textarea class="field-textarea" id="restoreTextInput" style="min-height:76px;" placeholder="کد پشتیبان رو اینجا بذار..."></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="restoreFromTextBtn">بازیابی از متن</button>
+                <label class="btn btn-secondary btn-sm" for="restoreFileInput" style="cursor:pointer;">
+                  انتخاب فایل JSON
+                  <input type="file" id="restoreFileInput" accept=".json,application/json,text/plain" class="sr-only" />
+                </label>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <h2 class="section-title">حریم خصوصی و داده‌هات</h2>
-          <div class="setting-row">
-            <div>
-              <strong>خیالت راحت باشه</strong>
-              <div class="muted">همه یادداشت‌ها و دوره‌هات اول روی مرورگر خودت ذخیره می‌شن و اگه با ایمیل وارد شی، به‌صورت خصوصی توی حساب شخصی خودت هم همگام می‌مونن.</div>
+        <details class="card settings-acc">
+          <summary class="settings-acc-summary">
+            <h2 class="settings-acc-title">حریم خصوصی و حذف</h2>
+            <svg class="settings-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="settings-acc-body">
+            <div class="setting-row">
+              <div>
+                <strong>ذخیره داده‌ها</strong>
+                <div class="muted">اطلاعاتت روی همین دستگاه می‌مونه، مگه اینکه وارد حساب شی تا توی حساب ابری شخصی‌ت هم همگام بمونه.</div>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>پاک کردن کل اطلاعات</strong>
+                <div class="muted">حذف همیشگی تمام دوره‌ها، علائم و تنظیمات از این مرورگر.</div>
+              </div>
+              <div>
+                <button type="button" class="btn btn-danger btn-sm" id="deleteAllDataBtn">پاک کردن کل اطلاعات</button>
+              </div>
             </div>
           </div>
-          <div class="setting-row">
-            <div>
-              <strong>پاک کردن کل اطلاعات</strong>
-              <div class="muted">حذف همیشگی تمام دوره‌ها، علائم و تنظیمات از این مرورگر.</div>
-            </div>
-            <div>
-              <button type="button" class="btn btn-danger btn-sm" id="deleteAllDataBtn">پاک کردن کل اطلاعات</button>
-            </div>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
 
-  <!-- ناوبری پایین (۴ تب) -->
+  <!-- ناوبری پایین در موبایل و نوار بالا در دسکتاپ -->
   <nav class="bottom-nav" aria-label="منوی اصلی">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-tab active" data-tab="calendar" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>تقویم</span>
       </button>
       <button type="button" class="nav-tab" data-tab="log">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         <span>ثبت روزانه</span>
       </button>
       <button type="button" class="nav-tab" data-tab="stats">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span>آمار</span>
       </button>
       <button type="button" class="nav-tab" data-tab="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         <span>تنظیمات</span>
       </button>
     </div>
   </nav>
 
   <!-- باتم شیت روز انتخاب‌شده -->
-  <div class="backdrop" id="daySheetBackdrop" aria-hidden="true">
+  <div class="backdrop" id="daySheetBackdrop" aria-hidden="true" inert>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="daySheetTitle">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div>
-          <h2 id="daySheetTitle" class="tabular"></h2>
-          <div class="muted tabular" id="daySheetSubtitle"></div>
+          <h2 id="daySheetTitle"></h2>
+          <div class="muted" id="daySheetSubtitle"></div>
         </div>
         <button type="button" class="icon-btn" id="closeDaySheetBtn" aria-label="بستن">✕</button>
       </div>
@@ -1857,7 +2663,7 @@
   </div>
 
   <!-- مودال عمومی (تأیید، تنظیم پین، راهنمای iOS) -->
-  <div class="backdrop center-modal" id="modalBackdrop" aria-hidden="true">
+  <div class="backdrop center-modal" id="modalBackdrop" aria-hidden="true" inert>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
@@ -1872,10 +2678,22 @@
   <div class="auth-overlay hidden" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authHeading">
     <div class="auth-card">
       <div class="auth-brand">
-        <img src="./icon.svg" alt="." />
-        <h2 id="authHeading" style="margin:4px 0 0;font-size:20px;">.</h2>
-        <p class="muted" style="margin:0;font-size:13px;">وارد شو تا اطلاعاتت همیشه برات بمونه و هیچ‌وقت گم نشه ✨</p>
+        <img src="./icon.svg" alt="نشان برنامه" />
+        <h2 id="authHeading" class="sr-only">ورود یا ساخت حساب</h2>
+        <p class="auth-disclosure">اطلاعاتت روی همین دستگاه می‌مونه، مگه اینکه وارد شی تا توی حساب ابری شخصی‌ت هم همگام بمونه.</p>
       </div>
+
+      <button type="button" class="btn btn-google btn-full" id="authGoogleBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+        </svg>
+        <span>ادامه با گوگل</span>
+      </button>
+
+      <div class="auth-divider">یا ورود با ایمیل</div>
 
       <div class="auth-tabs" role="tablist" aria-label="انتخاب ورود یا ثبت‌نام">
         <button type="button" role="tab" id="authTabLogin" aria-selected="true">ورود</button>
@@ -1905,19 +2723,16 @@
         </div>
       </form>
 
-      <div class="auth-divider">یا</div>
-
-      <button type="button" class="btn btn-secondary btn-full" id="authGoogleBtn">ادامه با گوگل</button>
-      <button type="button" class="btn btn-secondary btn-full btn-sm" id="authGuestBtn">فعلاً بدون حساب ادامه بده (فقط روی همین گوشی)</button>
+      <button type="button" class="btn btn-guest btn-full" id="authGuestBtn">بدون حساب ادامه بده</button>
     </div>
   </div>
 
   <!-- صفحه قفل پین -->
   <div class="pin-overlay hidden" id="pinOverlay" role="dialog" aria-modal="true" aria-labelledby="pinOverlayTitle">
     <div class="pin-box">
-      <img src="./icon.svg" alt="." width="52" height="52" style="border-radius:14px;" />
-      <h2 id="pinOverlayTitle" style="margin:12px 0 4px;font-size:19px;">.</h2>
-      <p class="muted" style="margin:0;">پین ۴ رقمی‌ات رو وارد کن</p>
+      <img src="./icon.svg" alt="نشان برنامه" width="52" height="52" style="border-radius:14px;" />
+      <h2 id="pinOverlayTitle" class="sr-only">قفل برنامه</h2>
+      <p class="muted" style="margin:12px 0 0;">پین ۴ رقمی‌ات رو وارد کن</p>
       <div class="pin-dots" id="pinDots" aria-hidden="true">
         <span class="pin-dot"></span>
         <span class="pin-dot"></span>
@@ -1981,23 +2796,48 @@
       ];
 
       const FLOW_OPTIONS = [
-        { id: 'none', label: 'ندارد', drops: '○' },
-        { id: 'spotting', label: 'لکه‌بینی', drops: '🔸' },
-        { id: 'light', label: 'کم', drops: '💧' },
-        { id: 'medium', label: 'متوسط', drops: '💧💧' },
-        { id: 'heavy', label: 'زیاد', drops: '💧💧💧' }
+        {
+          id: 'none',
+          label: 'نداره',
+          aria: 'بدون خونریزی',
+          iconSvg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/></svg>'
+        },
+        {
+          id: 'spotting',
+          label: 'لکه‌بینی',
+          aria: 'لکه‌بینی',
+          iconSvg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 4.5c2.8 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.7-6 5.5-10Z" opacity="0.45"/><circle cx="12" cy="14.5" r="2.6"/></svg>'
+        },
+        {
+          id: 'light',
+          label: 'کم',
+          aria: 'خونریزی کم',
+          iconSvg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3.5C15.5 8.4 18 11.4 18 14.5a6 6 0 0 1-12 0c0-3.1 2.5-6.1 6-11Z"/></svg>'
+        },
+        {
+          id: 'medium',
+          label: 'متوسط',
+          aria: 'خونریزی متوسط',
+          iconSvg: '<svg viewBox="0 0 24 24" width="22" height="20" fill="currentColor"><path d="M8.5 5C11 8.8 12.8 11 12.8 13.4a4.3 4.3 0 0 1-8.6 0C4.2 11 6 8.8 8.5 5Z"/><path d="M16 7.5c2.2 3.2 3.8 5.2 3.8 7.3a3.8 3.8 0 0 1-7.6 0c0-2.1 1.6-4.1 3.8-7.3Z" opacity="0.82"/></svg>'
+        },
+        {
+          id: 'heavy',
+          label: 'زیاد',
+          aria: 'خونریزی زیاد',
+          iconSvg: '<svg viewBox="0 0 24 24" width="22" height="20" fill="currentColor"><path d="M12 3c2.4 3.5 4 5.6 4 7.7a4 4 0 0 1-8 0C8 8.6 9.6 6.5 12 3Z"/><path d="M6.3 10.5c1.7 2.5 2.9 4 2.9 5.6a2.9 2.9 0 0 1-5.8 0c0-1.6 1.2-3.1 2.9-5.6Z" opacity="0.82"/><path d="M17.7 10.5c1.7 2.5 2.9 4 2.9 5.6a2.9 2.9 0 0 1-5.8 0c0-1.6 1.2-3.1 2.9-5.6Z" opacity="0.82"/></svg>'
+        }
       ];
 
       const SYMPTOM_OPTIONS = [
-        { id: 'cramps', label: 'گرفتگی عضلات' },
-        { id: 'headache', label: 'سردرد' },
-        { id: 'bloating', label: 'نفخ' },
-        { id: 'fatigue', label: 'خستگی' },
-        { id: 'back_pain', label: 'کمردرد' },
-        { id: 'acne', label: 'جوش و آکنه' },
-        { id: 'breast_tenderness', label: 'حساسیت سینه' },
-        { id: 'nausea', label: 'حالت تهوع' },
-        { id: 'insomnia', label: 'بی‌خوابی' }
+        { id: 'cramps', label: 'گرفتگی عضلات', icon: '⚡' },
+        { id: 'headache', label: 'سردرد', icon: '🤕' },
+        { id: 'bloating', label: 'نفخ', icon: '🫧' },
+        { id: 'fatigue', label: 'خستگی', icon: '🪫' },
+        { id: 'back_pain', label: 'کمردرد', icon: '🦴' },
+        { id: 'acne', label: 'جوش و آکنه', icon: '✨' },
+        { id: 'breast_tenderness', label: 'حساسیت سینه', icon: '💗' },
+        { id: 'nausea', label: 'حالت تهوع', icon: '🤢' },
+        { id: 'insomnia', label: 'بی‌خوابی', icon: '🌙' }
       ];
 
       const MOOD_OPTIONS = [
@@ -2893,12 +3733,26 @@
             topPreMood
           };
 
-          // تعیین وضعیت کارت بالای صفحه با در نظر گرفتن بازه پیش‌بینی و تأخیر
+          // روز فعلی چرخه، بازه دقیق شمارش معکوس و فاز تخمینی
+          const lastPeriodRef = sorted.length > 0 ? sorted[sorted.length - 1] : null;
+          const todayPeriod = periodDayMap.get(today);
+          let currentCycleDay = null;
+          if (todayPeriod) {
+            currentCycleDay = Math.max(1, diffDays(today, todayPeriod.startDate) + 1);
+          } else if (staleOngoingPeriod) {
+            const staleElapsed = diffDays(today, staleOngoingPeriod.startDate);
+            currentCycleDay = staleElapsed >= 0 ? staleElapsed + 1 : null;
+          } else if (lastPeriodRef) {
+            const elapsed = diffDays(today, lastPeriodRef.startDate);
+            if (elapsed >= 0) currentCycleDay = elapsed + 1;
+          }
+
           let status = {
             type: 'empty',
             period: null,
             days: 0,
             daysMin: 0,
+            daysMinRaw: 0,
             daysMax: 0,
             daysPastWindow: 0,
             withinWindow: false,
@@ -2906,7 +3760,6 @@
             windowStart: null,
             windowEnd: null
           };
-          const todayPeriod = periodDayMap.get(today);
           if (sorted.length === 0) {
             status = { ...status, type: 'empty' };
           } else if (todayPeriod) {
@@ -2922,6 +3775,7 @@
                 type: 'upcoming',
                 days: remaining,
                 daysMin: Math.max(1, remaining - cycleSpread),
+                daysMinRaw: remaining - cycleSpread,
                 daysMax: remaining + cycleSpread,
                 withinWindow: remaining <= cycleSpread,
                 nextStart: nextPredictedStart,
@@ -2949,6 +3803,59 @@
                 windowStart: nextWindowStart,
                 windowEnd: nextWindowEnd
               };
+            }
+          }
+
+          // مدل بخش‌بندی حلقه چرخه و تشخیص فاز تخمینی فعلی
+          const ringCycleLen = Math.max(18, avgCycleLength || 28);
+          const ringPeriodLen = Math.max(2, Math.min(Math.floor(ringCycleLen / 2) - 1, avgPeriodLength || 5));
+          const ringOvulDay = ringCycleLen >= 20
+            ? Math.max(ringPeriodLen + 2, ringCycleLen - 14)
+            : Math.max(ringPeriodLen + 2, Math.round(ringCycleLen / 2));
+          const ringFertileStart = Math.max(ringPeriodLen + 1, ringOvulDay - 4);
+          const ringFertileEnd = Math.max(ringFertileStart, Math.min(ringCycleLen - 2, ringOvulDay + 1));
+          const ringPmsStart = Math.max(ringFertileEnd + 1, ringCycleLen - (4 + Math.min(2, cycleSpread)));
+
+          const ringModel = {
+            cycleLength: ringCycleLen,
+            periodLength: ringPeriodLen,
+            fertileStartDay: ringFertileStart,
+            ovulDay: ringOvulDay,
+            fertileEndDay: ringFertileEnd,
+            pmsStartDay: ringPmsStart,
+            currentCycleDay
+          };
+
+          let phase = { id: 'empty', label: 'آماده ثبت چرخه', shortLabel: 'بدون ثبت', tone: 'neutral' };
+          if (status.type === 'empty') {
+            phase = { id: 'empty', label: 'آماده ثبت چرخه', shortLabel: 'بدون ثبت', tone: 'neutral' };
+          } else if (status.type === 'stale_ongoing') {
+            phase = { id: 'stale', label: 'نیاز به بستن دوره قبلی', shortLabel: 'باز مونده', tone: 'luteal' };
+          } else if (status.type === 'period') {
+            phase = { id: 'period', label: 'فاز قاعدگی', shortLabel: 'قاعدگی', tone: 'period' };
+          } else if (status.type === 'late') {
+            if (status.withinWindow) {
+              phase = { id: 'pre_period', label: 'بازه احتمالی شروع دوره', shortLabel: 'بازه شروع', tone: 'luteal' };
+            } else {
+              phase = { id: 'late', label: 'تأخیر دوره', shortLabel: 'تأخیر', tone: 'late' };
+            }
+          } else if (status.type === 'due_today') {
+            phase = { id: 'pre_period', label: 'آستانه شروع دوره', shortLabel: 'شروع احتمالی', tone: 'luteal' };
+          } else if (status.type === 'upcoming') {
+            const cDay = currentCycleDay || 1;
+            if (cDay < ringFertileStart) {
+              phase = { id: 'follicular', label: 'فاز فولیکولی', shortLabel: 'فولیکولی', tone: 'follicular' };
+            } else if (cDay <= ringFertileEnd) {
+              phase = {
+                id: 'fertile',
+                label: cDay === ringOvulDay ? 'روز تخمک‌گذاری تخمینی' : 'بازه باروری تخمینی',
+                shortLabel: 'تخمک‌گذاری',
+                tone: 'fertile'
+              };
+            } else if (status.withinWindow || pmsRadar.isInPmsWindow || cDay >= ringPmsStart) {
+              phase = { id: 'pms', label: 'فاز لوتئال · پیش از دوره', shortLabel: 'پیش از دوره', tone: 'luteal' };
+            } else {
+              phase = { id: 'luteal', label: 'فاز لوتئال', shortLabel: 'لوتئال', tone: 'luteal' };
             }
           }
 
@@ -2980,6 +3887,9 @@
             nextPredictedStart,
             nextWindowStart,
             nextWindowEnd,
+            currentCycleDay,
+            phase,
+            ringModel,
             status
           };
         }
@@ -2996,6 +3906,8 @@
       let calViewYear = 1405;
       let calViewMonth = 1;
       let reminderDismissedThisSession = false;
+      let irregularBannerDismissedThisSession = false;
+      let installBannerDismissed = false;
       let deferredInstallPrompt = null;
       let noteSaveTimer = null;
 
@@ -3058,27 +3970,70 @@
         renderAll();
       }
 
-      function renderBackupReminder() {
-        const banner = document.getElementById('backupReminderBanner');
-        if (reminderDismissedThisSession) {
-          banner.classList.add('hidden');
-          return;
-        }
-        const last = appState.settings.lastBackupAt;
-        let shouldShow = false;
-        if (!last) {
-          shouldShow = true;
-          document.getElementById('backupReminderText').textContent =
-            'هنوز یه نسخه پشتیبان برای روز مبادا نگرفتی. یه فایل بکاپ ذخیره کن تا خیالت همیشه راحت باشه.';
-        } else {
-          const daysAgo = (Date.now() - Date.parse(last)) / (1000 * 60 * 60 * 24);
-          if (daysAgo > 30) {
-            shouldShow = true;
-            document.getElementById('backupReminderText').textContent =
-              `بیش از ${toPersianDigits(Math.floor(daysAgo))} روزه بکاپ نگرفتی؛ بد نیست یه نسخه تازه از اطلاعاتت ذخیره کنی.`;
+      function renderActiveBanner() {
+        const verifyEl = document.getElementById('emailVerifyBanner');
+        const irregEl = document.getElementById('irregularCycleBanner');
+        const backupEl = document.getElementById('backupReminderBanner');
+        const installEl = document.getElementById('installPhoneBanner');
+
+        const candidates = [];
+
+        // ۱. تأیید ایمیل (بالاترین اولویت در صورت ورود و عدم تأیید)
+        const needVerify = typeof CloudSync !== 'undefined' && CloudSync.isSignedInUnverified();
+        candidates.push({ el: verifyEl, show: needVerify });
+
+        // ۲. نکته چرخه نامنظم (فقط در نمای تقویم و تا زمان بستن در نشست جاری)
+        const needIrreg = Boolean(
+          activeTab === 'calendar' &&
+          analysis &&
+          analysis.isIrregular &&
+          !irregularBannerDismissedThisSession
+        );
+        if (needIrreg) {
+          const irregText = document.getElementById('irregularCycleText');
+          if (irregText) {
+            irregText.innerHTML = `<strong>نکته چرخه:</strong> میانگین چرخه‌ت (${toPersianDigits(analysis.avgCycleLength)} روز) خارج از بازه معمول ۲۱ تا ۳۵ روزه؛ اگه تکرار شد با پزشک مشورت کن.`;
           }
         }
-        banner.classList.toggle('hidden', !shouldShow);
+        candidates.push({ el: irregEl, show: needIrreg });
+
+        // ۳. یادآور پشتیبان‌گیری (فقط اگر داده‌ای ثبت شده باشد و خارج از تب تنظیمات باشیم)
+        const hasUserData = Boolean(
+          appState.periods.length > 0 ||
+          Object.keys(appState.logs || {}).length > 0
+        );
+        const last = appState.settings.lastBackupAt;
+        let needBackup = false;
+        if (!reminderDismissedThisSession && hasUserData && activeTab !== 'settings') {
+          const backupText = document.getElementById('backupReminderText');
+          if (!last) {
+            needBackup = true;
+            if (backupText) backupText.textContent = 'یه فایل پشتیبان برای روز مبادا ذخیره کن.';
+          } else {
+            const daysAgo = (Date.now() - Date.parse(last)) / (1000 * 60 * 60 * 24);
+            if (daysAgo > 30) {
+              needBackup = true;
+              if (backupText) backupText.textContent = `${toPersianDigits(Math.floor(daysAgo))} روزه بکاپ نگرفتی؛ یه نسخه تازه بگیر.`;
+            }
+          }
+        }
+        candidates.push({ el: backupEl, show: needBackup });
+
+        // ۴. پیشنهاد نصب روی صفحه گوشی (در محیط غیر Standalone و تا زمان بستن)
+        const needInstall = !isRunningStandalone() && !installBannerDismissed;
+        candidates.push({ el: installEl, show: needInstall });
+
+        // همیشه حداکثر یک بنر فعال نمایش داده می‌شود
+        let shownOnce = false;
+        for (const item of candidates) {
+          if (!item.el) continue;
+          if (!shownOnce && item.show) {
+            item.el.classList.remove('hidden');
+            shownOnce = true;
+          } else {
+            item.el.classList.add('hidden');
+          }
+        }
       }
 
       function switchTab(tabName) {
@@ -3223,12 +4178,12 @@
 
           const startInput = document.createElement('input');
           startInput.type = 'date';
-          startInput.className = 'field-input tabular';
+          startInput.className = 'field-input';
           startInput.max = today;
           startInput.value = startIso;
 
           const startPreview = document.createElement('div');
-          startPreview.className = 'muted tabular';
+          startPreview.className = 'muted';
           startPreview.style.fontSize = '12px';
 
           const durLabel = document.createElement('label');
@@ -3240,11 +4195,11 @@
           durInput.type = 'number';
           durInput.min = '1';
           durInput.max = '15';
-          durInput.className = 'field-input tabular';
+          durInput.className = 'field-input';
           durInput.value = String(Math.min(15, Math.max(1, defaultLen)));
 
           const endPreview = document.createElement('div');
-          endPreview.className = 'muted tabular';
+          endPreview.className = 'muted';
           endPreview.style.fontSize = '12.5px';
 
           const updatePreview = () => {
@@ -3309,63 +4264,232 @@
       }
 
       /* ---------------- رندر تب تقویم ---------------- */
+      function buildCycleRingSvg(an) {
+        const st = an.status;
+        const rm = an.ringModel;
+        const ph = an.phase;
+        const size = 132;
+        const cx = 66;
+        const cy = 66;
+        const r = 52;
+        const C = 2 * Math.PI * r;
+
+        let arcsSvg = '';
+        let markerSvg = '';
+        let dayLabel = '—';
+        let unitLabel = 'بدون ثبت';
+
+        const drawSeg = (startDay, endDay, color, opacity, width) => {
+          if (endDay < startDay) return '';
+          const sFrac = (startDay - 1) / rm.cycleLength;
+          const eFrac = endDay / rm.cycleLength;
+          const segSpan = (eFrac - sFrac) * C;
+          const gap = 2.6;
+          const dash = Math.max(0, segSpan - gap);
+          if (dash <= 0.5) return '';
+          const offset = -(sFrac * C + gap / 2);
+          return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" opacity="${opacity}" transform="rotate(-90 ${cx} ${cy})" />`;
+        };
+
+        const pointOnRing = (frac, radius = r) => {
+          const theta = frac * 2 * Math.PI - Math.PI / 2;
+          return {
+            x: cx + radius * Math.cos(theta),
+            y: cy + radius * Math.sin(theta)
+          };
+        };
+
+        if (st.type === 'empty') {
+          arcsSvg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="8" stroke-dasharray="5 5" />`;
+          markerSvg = `<circle cx="${cx}" cy="${cy - r}" r="4.5" fill="var(--phase-period)" stroke="var(--surface)" stroke-width="2" />`;
+          dayLabel = '—';
+          unitLabel = 'بدون دوره';
+        } else if (st.type === 'stale_ongoing') {
+          arcsSvg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--phase-luteal)" stroke-width="9" stroke-dasharray="6 4" opacity="0.88" />`;
+          markerSvg = `<circle cx="${cx}" cy="${cy - r}" r="5" fill="var(--phase-luteal)" stroke="var(--surface)" stroke-width="2" />`;
+          dayLabel = an.currentCycleDay ? `روز ${toPersianDigits(an.currentCycleDay)}` : 'باز!';
+          unitLabel = 'نیاز به بستن';
+        } else {
+          const isPeriodPh = ph.id === 'period';
+          const isFollicPh = ph.id === 'follicular';
+          const isFertilePh = ph.id === 'fertile';
+          const isLutealPh = ph.id === 'luteal' || ph.id === 'pms' || ph.id === 'pre_period';
+
+          arcsSvg += drawSeg(1, rm.periodLength, 'var(--phase-period)', isPeriodPh ? 1 : 0.72, isPeriodPh ? 11 : 9.5);
+          arcsSvg += drawSeg(rm.periodLength + 1, rm.fertileStartDay - 1, 'var(--phase-follicular)', isFollicPh ? 1 : 0.45, isFollicPh ? 11 : 9.5);
+          arcsSvg += drawSeg(rm.fertileStartDay, rm.fertileEndDay, 'var(--phase-fertile)', isFertilePh ? 1 : 0.62, isFertilePh ? 11 : 9.5);
+          arcsSvg += drawSeg(rm.fertileEndDay + 1, rm.cycleLength, 'var(--phase-luteal)', isLutealPh ? 1 : 0.48, isLutealPh ? 11 : 9.5);
+
+          // نشانگر ظریف حوالی تخمک‌گذاری روی قوس باروری
+          const ovPt = pointOnRing((rm.ovulDay - 0.5) / rm.cycleLength, r);
+          arcsSvg += `<circle cx="${ovPt.x.toFixed(1)}" cy="${ovPt.y.toFixed(1)}" r="2.8" fill="var(--surface)" stroke="var(--phase-fertile)" stroke-width="1.6" />`;
+
+          if (st.type === 'period') {
+            const cDay = an.currentCycleDay || st.days;
+            const pt = pointOnRing((Math.min(rm.cycleLength, Math.max(1, cDay)) - 0.5) / rm.cycleLength);
+            markerSvg = `
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7" fill="var(--surface)" opacity="0.95" />
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="var(--phase-period)" />
+            `;
+            dayLabel = `روز ${toPersianDigits(cDay)}`;
+            unitLabel = `روز ${toPersianDigits(st.days)} خونریزی`;
+          } else if (st.type === 'upcoming') {
+            const cDay = Math.min(rm.cycleLength, Math.max(1, an.currentCycleDay || 1));
+            const pt = pointOnRing((cDay - 0.5) / rm.cycleLength);
+            const markerColor = ph.tone === 'follicular'
+              ? 'var(--phase-follicular)'
+              : (ph.tone === 'fertile' ? 'var(--phase-fertile)' : 'var(--phase-luteal)');
+            markerSvg = `
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7" fill="var(--surface)" opacity="0.95" />
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="${markerColor}" />
+            `;
+            dayLabel = `روز ${toPersianDigits(an.currentCycleDay || 1)}`;
+            unitLabel = `از ${toPersianDigits(rm.cycleLength)} روز چرخه`;
+          } else if (st.type === 'due_today') {
+            const pt = pointOnRing(0);
+            markerSvg = `
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7.5" fill="var(--surface)" />
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5" fill="var(--phase-luteal)" />
+            `;
+            dayLabel = `روز ${toPersianDigits(an.currentCycleDay || rm.cycleLength)}`;
+            unitLabel = 'موعد شروع';
+          } else if (st.type === 'late') {
+            const lateColor = st.withinWindow ? 'var(--phase-luteal)' : 'var(--phase-late)';
+            const extraFrac = Math.min(0.32, Math.max(0.05, st.days / rm.cycleLength));
+            const extraLen = extraFrac * C;
+            arcsSvg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${lateColor}" stroke-width="11" stroke-dasharray="${extraLen.toFixed(2)} ${C.toFixed(2)}" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})" />`;
+            const pt = pointOnRing(extraFrac);
+            markerSvg = `
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7" fill="var(--surface)" />
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="${lateColor}" />
+            `;
+            dayLabel = `روز ${toPersianDigits(an.currentCycleDay || (rm.cycleLength + st.days))}`;
+            unitLabel = st.withinWindow ? 'توی بازه شروع' : `+${toPersianDigits(st.days)} روز تأخیر`;
+          }
+        }
+
+        const svgHtml = `
+          <div class="cycle-ring-wrap" aria-hidden="true">
+            <svg class="cycle-ring-svg" viewBox="0 0 ${size} ${size}">
+              <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="10" />
+              ${arcsSvg}
+              ${markerSvg}
+            </svg>
+            <div class="cycle-ring-center">
+              <span class="cycle-ring-day">${escapeHtml(dayLabel)}</span>
+              <span class="cycle-ring-unit">${escapeHtml(unitLabel)}</span>
+            </div>
+          </div>
+        `;
+        return svgHtml;
+      }
+
       function renderStatusHero() {
         const hero = document.getElementById('statusHero');
         const st = analysis.status;
+        const ph = analysis.phase;
         const cal = appState.settings.calendar;
         const today = todayISO();
+
+        hero.className = `status-hero tone-${ph.tone || 'neutral'}`;
 
         let title = '';
         let sub = '';
         let actionHtml = '';
+        const metaRight = st.type === 'empty'
+          ? ''
+          : `· میانگین ${toPersianDigits(analysis.avgCycleLength)} روز`;
 
         if (st.type === 'empty') {
-          title = 'سلام! تقویم آماده است';
-          sub = 'اولین روز پریودت رو ثبت کن تا تاریخ دوره بعدی و آمارها رو برات حساب کنم.';
-          actionHtml = `<button type="button" class="btn btn-primary" id="heroStartTodayBtn">امروز پریود شدم</button>`;
+          title = 'تقویم آماده‌ست';
+          sub = 'اولین روز پریودت رو ثبت کن تا چرخه و روزهای بعدی حساب بشه.';
+          actionHtml = `<button type="button" class="btn btn-primary btn-sm" id="heroStartTodayBtn">امروز پریود شدم</button>`;
         } else if (st.type === 'period') {
-          title = `روز ${toPersianDigits(st.days)} دوره`;
-          sub = st.period.endDate
-            ? `تا ${formatShortDate(st.period.endDate, cal)} ثبت شده`
-            : 'دوره در جریانه · روی هر روز بزنی می‌تونی حال و هوات رو بنویسی';
-          if (!st.period.endDate) {
-            actionHtml = `<button type="button" class="btn btn-secondary" id="heroEndTodayBtn">امروز تموم شد</button>`;
-          } else {
-            actionHtml = `<button type="button" class="btn btn-secondary" id="heroLogTodayBtn">ثبت حال امروز</button>`;
-          }
+          title = st.period.endDate
+            ? `دوره ثبت شده (تا ${formatShortDate(st.period.endDate, cal)})`
+            : `دوره در جریانه · روز ${toPersianDigits(st.days)}`;
+          sub = st.nextStart
+            ? `شروع بعدی تخمینی: ${formatShortDate(st.windowStart, cal)} تا ${formatShortDate(st.windowEnd, cal)}`
+            : 'روی هر روز بزنی می‌تونی حال و علائمت رو ثبت کنی.';
+          actionHtml = !st.period.endDate
+            ? `<button type="button" class="btn btn-secondary btn-sm" id="heroEndTodayBtn">امروز تموم شد</button>`
+            : `<button type="button" class="btn btn-secondary btn-sm" id="heroLogTodayBtn">ثبت حال امروز</button>`;
         } else if (st.type === 'stale_ongoing') {
-          title = 'دوره قبلیت هنوز باز مونده!';
-          sub = `دوره‌ای که از ${formatDateLabel(st.period.startDate, cal, false)} شروع شده هنوز تاریخ پایان نداره.`;
-          actionHtml = `<button type="button" class="btn btn-secondary" id="heroFixStaleBtn">بزن بریم ببندیمش</button>`;
+          title = 'دوره قبلیت هنوز باز مونده';
+          sub = `شروع از ${formatDateLabel(st.period.startDate, cal, false)} · پایانش رو بزن تا پیش‌بینی دقیق بشه.`;
+          actionHtml = `<button type="button" class="btn btn-secondary btn-sm" id="heroFixStaleBtn">بستن دوره</button>`;
         } else if (st.type === 'upcoming') {
-          if (st.withinWindow) {
-            title = `نزدیکای شروع دوره (حدود ${toPersianDigits(st.days)} روز دیگه)`;
+          // وقتی بازه عدم قطعیت داریم، همیشه شمارش معکوس به‌صورت بازه نشان داده می‌شود
+          if (analysis.cycleSpread > 0) {
+            if (st.daysMinRaw <= 0) {
+              title = `امروز تا ${toPersianDigits(st.daysMax)} روز تا دوره بعدی`;
+            } else {
+              title = `${toPersianDigits(st.daysMin)} تا ${toPersianDigits(st.daysMax)} روز تا دوره بعدی`;
+            }
           } else {
-            title = `بین ${toPersianDigits(st.daysMin)} تا ${toPersianDigits(st.daysMax)} روز مونده تا دوره بعدی`;
+            title = `${toPersianDigits(st.days)} روز تا دوره بعدی`;
           }
-          sub = `بازه احتمالی: ${formatShortDate(st.windowStart, cal)} تا ${formatShortDate(st.windowEnd, cal)} (حوالی ${formatDateLabel(st.nextStart, cal, false)})`;
-          actionHtml = `<button type="button" class="btn btn-primary" id="heroStartTodayBtn">امروز پریود شدم</button>`;
+          sub = `بازه احتمالی: ${formatShortDate(st.windowStart, cal)} تا ${formatShortDate(st.windowEnd, cal)}`;
+          actionHtml = `<button type="button" class="btn btn-primary btn-sm" id="heroStartTodayBtn">امروز پریود شدم</button>`;
         } else if (st.type === 'due_today') {
-          title = 'امروز حوالی شروع دوره است';
-          sub = `بازه تخمینی: ${formatShortDate(st.windowStart, cal)} تا ${formatShortDate(st.windowEnd, cal)} (میانگین هر ${toPersianDigits(analysis.avgCycleLength)} روز)`;
-          actionHtml = `<button type="button" class="btn btn-primary" id="heroStartTodayBtn">ثبت شروع دوره</button>`;
+          title = analysis.cycleSpread > 0
+            ? `امروز تا ${toPersianDigits(analysis.cycleSpread)} روز دیگه حوالی شروعه`
+            : 'امروز حوالی شروع دوره است';
+          sub = `بازه احتمالی: ${formatShortDate(st.windowStart, cal)} تا ${formatShortDate(st.windowEnd, cal)}`;
+          actionHtml = `<button type="button" class="btn btn-primary btn-sm" id="heroStartTodayBtn">ثبت شروع دوره</button>`;
         } else if (st.type === 'late') {
           if (st.withinWindow) {
-            title = `توی بازه احتمالی شروعی (${toPersianDigits(st.days)} روز بعد از تاریخ وسط بازه)`;
-            sub = `هنوز تا ${formatShortDate(st.windowEnd, cal)} داخل بازه عادی هستی.`;
+            const daysLeft = Math.max(1, analysis.cycleSpread - st.days);
+            title = `احتمال شروع تا ${toPersianDigits(daysLeft)} روز آینده`;
+            sub = `توی بازه عادی هستی (${toPersianDigits(st.days)} روز از وسط بازه · تا ${formatShortDate(st.windowEnd, cal)}).`;
           } else {
             title = `دورت ${toPersianDigits(st.days)} روز تأخیر داشته`;
-            sub = `تاریخ تخمینی (${formatDateLabel(st.nextStart, cal, false)}) و بازه احتمالی (${formatShortDate(st.windowEnd, cal)}) رد شده.${st.days >= 7 ? ' اگه چند روز دیگه هم طول کشید، یه چکاپ پیش پزشک می‌تونه خیالت رو راحت کنه.' : ''}`;
+            sub = `بازه احتمالی (${formatShortDate(st.windowEnd, cal)}) رد شده.${st.days >= 7 ? ' اگه ادامه داشت، یه چکاپ خیالت رو راحت می‌کنه.' : ''}`;
           }
-          actionHtml = `<div class="btn-row"><button type="button" class="btn btn-primary" id="heroStartTodayBtn">امروز شروع شد</button><button type="button" class="btn btn-secondary" id="heroStartOtherBtn">یه روز دیگه بود</button></div>`;
+          actionHtml = `<button type="button" class="btn btn-primary btn-sm" id="heroStartTodayBtn">امروز شروع شد</button><button type="button" class="btn btn-secondary btn-sm" id="heroStartOtherBtn">یه روز دیگه بود</button>`;
+        }
+
+        // ادغام رادار پی‌ام‌اس در داخل کارت وضعیت
+        let pmsHtml = '';
+        const radar = analysis.pmsRadar;
+        if (radar && radar.isInPmsWindow && st.type !== 'empty' && st.type !== 'stale_ongoing') {
+          const hasHistory = radar.topPreSymptoms.length > 0 || Boolean(radar.topPreMood);
+          let pmsText = '';
+          if (hasHistory) {
+            const symNames = radar.topPreSymptoms.map((s) => s.label).join('، ');
+            const moodPart = radar.topPreMood ? ` (${radar.topPreMood.emoji} ${radar.topPreMood.label})` : '';
+            pmsText = `<strong>رادار PMS:</strong> قبلاً این روزها ${symNames ? `«${escapeHtml(symNames)}»` : 'علائم پیش از دوره'}${escapeHtml(moodPart)} سراغت میومده.`;
+          } else {
+            pmsText = '<strong>رادار PMS:</strong> نزدیکای شروع دوره‌ای؛ حال امروزت رو بنویس تا الگوت یادم بمونه.';
+          }
+          pmsHtml = `
+            <div class="hero-pms-row">
+              <div class="hero-pms-copy">
+                <span class="hero-pms-dot" aria-hidden="true"></span>
+                <span>${pmsText}</span>
+              </div>
+              <button type="button" class="hero-pms-btn" id="pmsLogNowBtn">ثبت حال امروز</button>
+            </div>
+          `;
         }
 
         hero.innerHTML = `
-          <div class="status-hero-text">
-            <h1 class="tabular">${escapeHtml(title)}</h1>
-            <p class="tabular">${escapeHtml(sub)}</p>
+          <div class="hero-main">
+            ${buildCycleRingSvg(analysis)}
+            <div class="hero-details">
+              <div class="hero-phase-row">
+                <span class="hero-phase-dot" aria-hidden="true"></span>
+                <span>${escapeHtml(ph.label)}</span>
+                ${metaRight ? `<span class="hero-phase-meta">${escapeHtml(metaRight)}</span>` : ''}
+              </div>
+              <div class="status-hero-text">
+                <h2>${escapeHtml(title)}</h2>
+                <p>${escapeHtml(sub)}</p>
+              </div>
+              <div class="hero-actions">${actionHtml}</div>
+            </div>
           </div>
-          <div>${actionHtml}</div>
+          ${pmsHtml}
         `;
 
         const startBtn = document.getElementById('heroStartTodayBtn');
@@ -3386,42 +4510,13 @@
           renderCalendar();
           openDaySheet(selectedDateISO);
         });
+        const pmsBtn = document.getElementById('pmsLogNowBtn');
+        if (pmsBtn) pmsBtn.addEventListener('click', () => {
+          logDateISO = today;
+          switchTab('log');
+        });
 
-        const irregBanner = document.getElementById('irregularCycleBanner');
-        if (analysis.isIrregular) {
-          irregBanner.classList.remove('hidden');
-          irregBanner.innerHTML = `<div><strong>یه نکته دوستانه:</strong> میانگین چرخه‌ت (${toPersianDigits(analysis.avgCycleLength)} روز) کمی با بازه معمول ۲۱ تا ۳۵ روز فرق داره. همیشه به معنی مشکل نیست، ولی اگه تکرار شد یه مشورت با پزشک خیلی خوبه.</div>`;
-        } else {
-          irregBanner.classList.add('hidden');
-        }
-
-        const pmsBanner = document.getElementById('pmsRadarBanner');
-        if (pmsBanner) {
-          const radar = analysis.pmsRadar;
-          if (radar && radar.isInPmsWindow && (radar.topPreSymptoms.length > 0 || radar.topPreMood)) {
-            const symNames = radar.topPreSymptoms.map((s) => s.label).join('، ');
-            const moodPart = radar.topPreMood ? ` (و حس ${radar.topPreMood.emoji} ${radar.topPreMood.label})` : '';
-            const dayNote = radar.daysUntilPred === 0
-              ? 'در آستانه شروع دوره هستی'
-              : `حدود ${toPersianDigits(radar.daysUntilPred)} روز دیگه به دوره بعدی مونده`;
-            pmsBanner.classList.remove('hidden');
-            pmsBanner.innerHTML = `
-              <div><strong>رادار پی‌ام‌اس (PMS):</strong> ${escapeHtml(dayNote)}؛ توی دوره‌های قبلی، معمولاً ${symNames ? `«${escapeHtml(symNames)}»` : 'علائم پیش از دوره'}${escapeHtml(moodPart)} این روزها سراغت میومده. حواست بیشتر به خودت باشه!</div>
-              <div class="banner-actions">
-                <button type="button" class="btn btn-secondary btn-sm" id="pmsLogNowBtn">ثبت حال امروز</button>
-              </div>
-            `;
-            const pmsBtn = document.getElementById('pmsLogNowBtn');
-            if (pmsBtn) {
-              pmsBtn.addEventListener('click', () => {
-                logDateISO = today;
-                switchTab('log');
-              });
-            }
-          } else {
-            pmsBanner.classList.add('hidden');
-          }
-        }
+        renderActiveBanner();
       }
 
       function renderCalendar() {
@@ -3435,7 +4530,7 @@
 
         const weekdaysEl = document.getElementById('calWeekdays');
         const wdList = calType === 'jalali' ? WEEKDAYS_JALALI : WEEKDAYS_GREGORIAN;
-        weekdaysEl.innerHTML = wdList.map((w) => `<span title="${w.full}">${w.short}</span>`).join('');
+        weekdaysEl.innerHTML = wdList.map((w) => `<span role="columnheader" aria-label="${w.full}" title="${w.full}">${w.short}</span>`).join('');
 
         let daysInMonth, firstISO;
         if (calType === 'jalali') {
@@ -3465,14 +4560,39 @@
           legendFertile.classList.toggle('hidden', !appState.settings.showFertileWindow);
         }
 
+        const legendOvulation = document.getElementById('legendOvulationItem');
+        if (legendOvulation) {
+          legendOvulation.classList.toggle('hidden', !appState.settings.showFertileWindow);
+        }
+
+        const totalSlots = Math.ceil((leadingEmpty + daysInMonth) / 7) * 7;
+        let currentRow = null;
+
+        const appendRowIfNeeded = (slotIdx) => {
+          if (slotIdx % 7 === 0) {
+            currentRow = document.createElement('div');
+            currentRow.className = 'cal-row';
+            currentRow.setAttribute('role', 'row');
+            gridEl.appendChild(currentRow);
+          }
+        };
+
         for (let i = 0; i < leadingEmpty; i++) {
-          const empty = document.createElement('div');
-          empty.className = 'cal-cell is-empty';
-          empty.setAttribute('aria-hidden', 'true');
-          gridEl.appendChild(empty);
+          appendRowIfNeeded(i);
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'cal-gridcell';
+          emptyCell.setAttribute('role', 'gridcell');
+          emptyCell.setAttribute('aria-disabled', 'true');
+          const emptyInner = document.createElement('div');
+          emptyInner.className = 'cal-cell is-empty';
+          emptyCell.appendChild(emptyInner);
+          currentRow.appendChild(emptyCell);
         }
 
         for (let day = 1; day <= daysInMonth; day++) {
+          const slotIdx = leadingEmpty + day - 1;
+          appendRowIfNeeded(slotIdx);
+
           let iso;
           if (calType === 'jalali') {
             const g = toGregorian(calViewYear, calViewMonth, day);
@@ -3480,10 +4600,6 @@
           } else {
             iso = partsToISO(calViewYear, calViewMonth, day);
           }
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'cal-cell';
 
           const isPeriod = analysis.periodDayMap.has(iso);
           const isPredicted = !isPeriod && analysis.predictedDays.has(iso);
@@ -3500,6 +4616,15 @@
             logForDay.mood ||
             (logForDay.note && logForDay.note.trim())
           ));
+
+          const cellWrap = document.createElement('div');
+          cellWrap.className = 'cal-gridcell';
+          cellWrap.setAttribute('role', 'gridcell');
+          cellWrap.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-cell';
 
           if (isPeriod) {
             btn.classList.add('is-period');
@@ -3547,6 +4672,14 @@
             const d = document.createElement('span');
             d.className = 'dot-pred';
             dots.appendChild(d);
+          } else if (isOvulation && !isSpotting) {
+            const d = document.createElement('span');
+            d.className = 'dot-ovulation';
+            dots.appendChild(d);
+          } else if (isPredWindow && !isSpotting) {
+            const d = document.createElement('span');
+            d.className = 'dot-window';
+            dots.appendChild(d);
           }
           btn.appendChild(dots);
 
@@ -3555,11 +4688,24 @@
             renderCalendar();
             renderDesktopDayPanel();
             if (window.innerWidth < 900) {
-              openDaySheet(iso);
+              openDaySheet(iso, btn);
             }
           });
 
-          gridEl.appendChild(btn);
+          cellWrap.appendChild(btn);
+          currentRow.appendChild(cellWrap);
+        }
+
+        for (let slotIdx = leadingEmpty + daysInMonth; slotIdx < totalSlots; slotIdx++) {
+          appendRowIfNeeded(slotIdx);
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'cal-gridcell';
+          emptyCell.setAttribute('role', 'gridcell');
+          emptyCell.setAttribute('aria-disabled', 'true');
+          const emptyInner = document.createElement('div');
+          emptyInner.className = 'cal-cell is-empty';
+          emptyCell.appendChild(emptyInner);
+          currentRow.appendChild(emptyCell);
         }
 
         renderDesktopDayPanel();
@@ -3582,7 +4728,7 @@
 
         // خلاصه وضعیت روز
         const infoBox = document.createElement('div');
-        infoBox.className = 'banner banner-info';
+        infoBox.className = 'day-status-line';
         infoBox.style.marginBottom = '4px';
         let statusText = 'یه روز عادی';
         if (periodAtDate) {
@@ -3699,8 +4845,7 @@
         // خلاصه ثبت روزانه + دکمه رفتن به ثبت علائم
         if (logEntry) {
           const summary = document.createElement('div');
-          summary.className = 'disclaimer-box';
-          summary.style.marginTop = '4px';
+          summary.className = 'day-log-summary';
           const parts = [];
           const flowObj = FLOW_OPTIONS.find((f) => f.id === logEntry.flow);
           if (flowObj && flowObj.id === 'spotting') parts.push('لکه‌بینی (جدای از دوره)');
@@ -3725,6 +4870,7 @@
         const editLogBtn = document.createElement('button');
         editLogBtn.type = 'button';
         editLogBtn.className = 'btn btn-secondary btn-full';
+        editLogBtn.style.marginTop = 'auto';
         editLogBtn.textContent = logEntry ? 'ویرایش حال و یادداشت این روز' : 'ثبت حال، علائم و یادداشت';
         editLogBtn.addEventListener('click', () => {
           logDateISO = iso;
@@ -3734,18 +4880,21 @@
         targetContainer.appendChild(editLogBtn);
       }
 
+      let lastFocusedDayTrigger = null;
+      let lastFocusedModalTrigger = null;
+
       function renderDesktopDayPanel() {
         const panel = document.getElementById('desktopDayPanel');
         if (!panel) return;
         const cal = appState.settings.calendar;
         const header = document.createElement('div');
-        header.style.marginBottom = '12px';
-        const h = document.createElement('h3');
-        h.className = 'section-title tabular';
+        header.style.marginBottom = '10px';
+        const h = document.createElement('h2');
+        h.className = 'section-title';
         h.style.marginBottom = '2px';
         h.textContent = formatDateLabel(selectedDateISO, cal, true);
         const sub = document.createElement('div');
-        sub.className = 'muted tabular';
+        sub.className = 'muted';
         const altCal = cal === 'jalali' ? 'gregorian' : 'jalali';
         sub.textContent = formatDateLabel(selectedDateISO, altCal, false);
         header.appendChild(h);
@@ -3753,6 +4902,7 @@
 
         const body = document.createElement('div');
         body.className = 'sheet-stack';
+        body.style.flex = '1';
         buildDayActionContent(selectedDateISO, body, false);
 
         panel.innerHTML = '';
@@ -3760,21 +4910,31 @@
         panel.appendChild(body);
       }
 
-      function openDaySheet(iso) {
+      function openDaySheet(iso, triggerEl) {
+        lastFocusedDayTrigger = triggerEl || document.activeElement;
         const cal = appState.settings.calendar;
         const altCal = cal === 'jalali' ? 'gregorian' : 'jalali';
         document.getElementById('daySheetTitle').textContent = formatDateLabel(iso, cal, true);
         document.getElementById('daySheetSubtitle').textContent = formatDateLabel(iso, altCal, false);
         buildDayActionContent(iso, document.getElementById('daySheetBody'), true);
         const bd = document.getElementById('daySheetBackdrop');
+        bd.removeAttribute('inert');
         bd.classList.add('open');
         bd.setAttribute('aria-hidden', 'false');
+        const closeBtn = document.getElementById('closeDaySheetBtn');
+        if (closeBtn) setTimeout(() => closeBtn.focus(), 40);
       }
 
       function closeDaySheet() {
         const bd = document.getElementById('daySheetBackdrop');
+        if (!bd.classList.contains('open')) return;
         bd.classList.remove('open');
         bd.setAttribute('aria-hidden', 'true');
+        bd.setAttribute('inert', '');
+        if (lastFocusedDayTrigger && typeof lastFocusedDayTrigger.focus === 'function') {
+          lastFocusedDayTrigger.focus();
+        }
+        lastFocusedDayTrigger = null;
       }
 
       /* ---------------- رندر تب ثبت روزانه ---------------- */
@@ -3803,7 +4963,8 @@
         }
         analysis = CycleEngine.analyze(appState.periods, todayISO(), appState.settings, appState.logs);
         const statusEl = document.getElementById('logSaveStatus');
-        statusEl.textContent = isEmpty ? '' : 'ذخیره شد ✓';
+        statusEl.textContent = isEmpty ? '' : '· ذخیره شد ✓';
+        statusEl.classList.toggle('hidden', isEmpty);
         document.getElementById('clearDayLogBtn').classList.toggle('hidden', isEmpty);
       }
 
@@ -3862,17 +5023,21 @@
         const current = getOrInitLogDraft();
         const hasSaved = Boolean(appState.logs[logDateISO]);
         document.getElementById('clearDayLogBtn').classList.toggle('hidden', !hasSaved);
-        document.getElementById('logSaveStatus').textContent = hasSaved ? 'روی دستگاه ذخیره شده' : '';
+        const statusEl = document.getElementById('logSaveStatus');
+        statusEl.textContent = hasSaved ? '· ذخیره شد' : '';
+        statusEl.classList.toggle('hidden', !hasSaved);
 
-        // شدت خونریزی
+        // شدت خونریزی (۵ ستون یکدست با آیکون واضح)
         const flowWrap = document.getElementById('flowOptions');
         flowWrap.innerHTML = '';
         for (const f of FLOW_OPTIONS) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'option-card';
+          btn.dataset.flow = f.id;
+          btn.setAttribute('aria-label', f.aria || f.label);
           btn.setAttribute('aria-pressed', current.flow === f.id ? 'true' : 'false');
-          btn.innerHTML = `<span aria-hidden="true">${f.drops}</span><span>${f.label}</span>`;
+          btn.innerHTML = `<span class="flow-chip-icon" aria-hidden="true">${f.iconSvg}</span><span>${f.label}</span>`;
           btn.addEventListener('click', async () => {
             const draft = getOrInitLogDraft();
             draft.flow = f.id;
@@ -3890,7 +5055,7 @@
           btn.type = 'button';
           btn.className = 'mood-btn';
           btn.setAttribute('aria-pressed', current.mood === m.id ? 'true' : 'false');
-          btn.innerHTML = `<span class="emoji" aria-hidden="true">${m.emoji}</span><span>${m.label}</span>`;
+          btn.innerHTML = `<span class="mood-icon-chip" aria-hidden="true">${m.emoji}</span><span>${m.label}</span>`;
           btn.addEventListener('click', async () => {
             const draft = getOrInitLogDraft();
             draft.mood = draft.mood === m.id ? null : m.id;
@@ -3900,7 +5065,7 @@
           moodWrap.appendChild(btn);
         }
 
-        // علائم (پیش‌فرض + دلخواه)
+        // علائم (پیش‌فرض + دلخواه با آیکون بزرگ‌تر)
         const symWrap = document.getElementById('symptomChips');
         symWrap.innerHTML = '';
         for (const s of getAllSymptoms()) {
@@ -3909,7 +5074,8 @@
           btn.type = 'button';
           btn.className = 'chip-btn';
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-          btn.textContent = isSelected ? `✓ ${s.label}` : s.label;
+          const iconGlyph = isSelected ? '✓' : (s.icon || '🏷️');
+          btn.innerHTML = `<span class="chip-icon" aria-hidden="true">${iconGlyph}</span><span>${escapeHtml(s.label)}</span>`;
           btn.addEventListener('click', async () => {
             const draft = getOrInitLogDraft();
             const set = new Set(draft.symptoms || []);
@@ -3975,61 +5141,61 @@
         }
 
         const cycleNote = analysis.hasEnoughCycles
-          ? `بر اساس ${toPersianDigits(Math.min(analysis.cycles.length, 6))} چرخه اخیر (±${toPersianDigits(analysis.cycleSpread)} روز)`
-          : `تخمین پایه شخصی (±${toPersianDigits(analysis.cycleSpread)} روز)`;
+          ? `±${toPersianDigits(analysis.cycleSpread)} روز (${toPersianDigits(Math.min(analysis.cycles.length, 6))} چرخه)`
+          : `تخمین پایه (±${toPersianDigits(analysis.cycleSpread)} روز)`;
         const periodNote = analysis.hasEnoughPeriods
-          ? `بر اساس ${toPersianDigits(Math.min(analysis.sortedPeriods.filter((p) => p.endDate).length, 6))} دوره اخیر`
-          : 'تخمین پایه شخصی';
+          ? `${toPersianDigits(Math.min(analysis.sortedPeriods.filter((p) => p.endDate).length, 6))} دوره اخیر`
+          : 'تخمین پایه';
 
         kpisEl.innerHTML = `
           <div class="kpi-card">
-            <div class="kpi-label">میانگین طول چرخه</div>
-            <div class="kpi-value tabular">${toPersianDigits(analysis.avgCycleLength)} روز</div>
-            <div class="kpi-sub tabular">${cycleNote}</div>
+            <div class="kpi-label">میانگین چرخه</div>
+            <div class="kpi-value">${toPersianDigits(analysis.avgCycleLength)} روز</div>
+            <div class="kpi-sub">${cycleNote}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">میانگین مدت دوره</div>
-            <div class="kpi-value tabular">${toPersianDigits(analysis.avgPeriodLength)} روز</div>
-            <div class="kpi-sub tabular">${periodNote}</div>
+            <div class="kpi-label">میانگین دوره</div>
+            <div class="kpi-value">${toPersianDigits(analysis.avgPeriodLength)} روز</div>
+            <div class="kpi-sub">${periodNote}</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">دوره‌های ثبت‌شده</div>
-            <div class="kpi-value tabular">${toPersianDigits(analysis.sortedPeriods.length)}</div>
-            <div class="kpi-sub tabular">${toPersianDigits(analysis.cycles.length)} چرخه کامل${analysis.spottingDaysCount > 0 ? ` · ${toPersianDigits(analysis.spottingDaysCount)} روز لکه‌بینی` : ''}</div>
+            <div class="kpi-value">${toPersianDigits(analysis.sortedPeriods.length)}</div>
+            <div class="kpi-sub">${toPersianDigits(analysis.cycles.length)} چرخه کامل${analysis.spottingDaysCount > 0 ? ` · ${toPersianDigits(analysis.spottingDaysCount)} لکه` : ''}</div>
           </div>
         `;
 
         const statsIrreg = document.getElementById('statsIrregularBanner');
         if (analysis.isIrregular) {
           statsIrreg.classList.remove('hidden');
-          statsIrreg.innerHTML = `<div><strong>یه نکته دوستانه:</strong> میانگین چرخه‌ت (${toPersianDigits(analysis.avgCycleLength)} روز) کمی با بازه معمول ۲۱ تا ۳۵ روز فرق داره. همیشه به معنی مشکل نیست، اما اگه ادامه پیدا کرد یه مشورت با پزشک خیلی خوبه.</div>`;
+          statsIrreg.innerHTML = `<div><strong>نکته:</strong> میانگین چرخه‌ت (${toPersianDigits(analysis.avgCycleLength)} روز) کمی با بازه معمول ۲۱ تا ۳۵ روز فرق داره. اگه ادامه پیدا کرد، یه مشورت با پزشک خوبه.</div>`;
         } else {
           statsIrreg.classList.add('hidden');
         }
 
-        // کارت نکات و الگوها (طولانی‌ترین، کوتاه‌ترین و پرتکرارترین علامت)
+        // کارت نکات و رکوردهای فشرده
         const insightsEl = document.getElementById('statsInsightsCard');
         const hasCycles = analysis.cycles.length > 0;
         const longestText = hasCycles ? `${toPersianDigits(analysis.longestCycle.length)} روز` : '—';
         const longestSub = hasCycles
-          ? `شروع از ${formatDateLabel(analysis.longestCycle.startDate, cal, false)}`
-          : 'وقتی ۲ تا دوره ثبت کنی حساب می‌شه';
+          ? formatShortDate(analysis.longestCycle.startDate, cal)
+          : 'نیاز به ۲ دوره';
         const shortestText = hasCycles ? `${toPersianDigits(analysis.shortestCycle.length)} روز` : '—';
         const shortestSub = hasCycles
-          ? `شروع از ${formatDateLabel(analysis.shortestCycle.startDate, cal, false)} · نوسان ${toPersianDigits(analysis.cycleVariation)} روز`
-          : 'وقتی ۲ تا دوره ثبت کنی حساب می‌شه';
+          ? `${formatShortDate(analysis.shortestCycle.startDate, cal)} · ±${toPersianDigits(analysis.cycleVariation)} روز`
+          : 'نیاز به ۲ دوره';
 
         const topSym = analysis.mostFrequentSymptom;
-        const symText = topSym ? topSym.label : 'هنوز چیزی ثبت نشده';
+        const symText = topSym ? topSym.label : '—';
         const symSub = topSym
           ? `${toPersianDigits(topSym.count)} بار${topSym.timingNote ? ' · ' + topSym.timingNote : ''}`
-          : 'از تب «ثبت روزانه» علائمت رو یادداشت کن';
+          : 'ثبت نشده';
 
         let symBarsHtml = '';
         if (analysis.topSymptoms.length > 0) {
           const maxCount = analysis.topSymptoms[0].count;
           symBarsHtml = `<div class="sym-bars">
-            <div class="muted" style="font-size:12.5px;font-weight:600;">علائم پرتکراری که ثبت کردی${analysis.mostFrequentMood ? ` · حال غالب: ${analysis.mostFrequentMood.emoji} ${escapeHtml(analysis.mostFrequentMood.label)}` : ''}</div>
+            <div class="muted" style="font-size:12px;font-weight:600;">علائم پرتکرار${analysis.mostFrequentMood ? ` · حال غالب: ${analysis.mostFrequentMood.emoji} ${escapeHtml(analysis.mostFrequentMood.label)}` : ''}</div>
             ${analysis.topSymptoms.map((s) => `
               <div class="sym-bar-row">
                 <span>${escapeHtml(s.label)}</span>
@@ -4039,58 +5205,61 @@
             `).join('')}
           </div>`;
         } else if (analysis.mostFrequentMood) {
-          symBarsHtml = `<div class="sym-bars"><div class="muted" style="font-size:12.5px;">حال روحی غالب: ${analysis.mostFrequentMood.emoji} ${escapeHtml(analysis.mostFrequentMood.label)} (${toPersianDigits(analysis.mostFrequentMood.count)} بار)</div></div>`;
+          symBarsHtml = `<div class="sym-bars"><div class="muted" style="font-size:12px;">حال روحی غالب: ${analysis.mostFrequentMood.emoji} ${escapeHtml(analysis.mostFrequentMood.label)} (${toPersianDigits(analysis.mostFrequentMood.count)} بار)</div></div>`;
         }
 
         let pmsInsightHtml = '';
         if (analysis.pmsRadar && analysis.pmsRadar.topPreSymptoms.length > 0) {
-          const pmsLabels = analysis.pmsRadar.topPreSymptoms.map((s) => `${escapeHtml(s.label)} (${toPersianDigits(s.count)} بار)`).join('، ');
-          pmsInsightHtml = `<div class="muted" style="font-size:12.5px;margin-top:10px;"><strong>رادار PMS (۱ تا ۵ روز قبل دوره):</strong> ${pmsLabels}</div>`;
+          const pmsLabels = analysis.pmsRadar.topPreSymptoms.map((s) => `${escapeHtml(s.label)} (${toPersianDigits(s.count)})`).join('، ');
+          pmsInsightHtml = `<div class="muted" style="font-size:12px;margin-top:8px;"><strong>رادار PMS:</strong> ${pmsLabels}</div>`;
         }
 
         insightsEl.innerHTML = `
-          <h2 class="section-title">الگوها و رکوردهای چرخه‌ت</h2>
+          <h2 class="section-title" style="margin-bottom:8px;">رکوردها و علائم</h2>
           <div class="insights-grid">
             <div class="insight-item">
-              <div class="insight-label">طولانی‌ترین چرخه</div>
-              <div class="insight-value tabular">${escapeHtml(longestText)}</div>
-              <div class="insight-sub tabular">${escapeHtml(longestSub)}</div>
+              <div class="insight-label">طولانی‌ترین</div>
+              <div class="insight-value">${escapeHtml(longestText)}</div>
+              <div class="insight-sub">${escapeHtml(longestSub)}</div>
             </div>
             <div class="insight-item">
-              <div class="insight-label">کوتاه‌ترین چرخه</div>
-              <div class="insight-value tabular">${escapeHtml(shortestText)}</div>
-              <div class="insight-sub tabular">${escapeHtml(shortestSub)}</div>
+              <div class="insight-label">کوتاه‌ترین</div>
+              <div class="insight-value">${escapeHtml(shortestText)}</div>
+              <div class="insight-sub">${escapeHtml(shortestSub)}</div>
             </div>
             <div class="insight-item">
-              <div class="insight-label">پرتکرارترین علامت</div>
+              <div class="insight-label">علامت غالب</div>
               <div class="insight-value">${escapeHtml(symText)}</div>
-              <div class="insight-sub tabular">${escapeHtml(symSub)}</div>
+              <div class="insight-sub">${escapeHtml(symSub)}</div>
             </div>
           </div>
           ${symBarsHtml}
           ${pmsInsightHtml}
         `;
 
-        // نمودار SVG ساده (۶ تا ۱۲ چرخه اخیر)
+        // نمودار SVG با مقیاس واضح اختلاف روزها و برچسب‌های خوانا
         const chartEl = document.getElementById('cycleChartContainer');
         const chartCycles = analysis.cycles.slice(-12);
         if (chartCycles.length === 0) {
-          chartEl.innerHTML = '<p class="muted">وقتی حداقل ۲ تا شروع دوره ثبت کنی، نمودار چرخه‌هات اینجا برات رسم می‌شه.</p>';
+          chartEl.innerHTML = '<p class="muted">وقتی حداقل ۲ تا شروع دوره ثبت کنی، نمودار چرخه‌هات اینجا رسم می‌شه.</p>';
         } else {
-          const w = Math.max(360, chartCycles.length * 46 + 44);
-          const h = 210;
-          const padTop = 26;
-          const padBottom = 38;
-          const padLeft = 34;
+          const w = Math.max(360, chartCycles.length * 48 + 54);
+          const h = 216;
+          const padTop = 28;
+          const padBottom = 42;
+          const padLeft = 40;
           const padRight = 14;
           const plotH = h - padTop - padBottom;
           const plotW = w - padLeft - padRight;
-          const maxVal = Math.max(40, ...chartCycles.map((c) => c.length)) + 4;
-          const yFor = (val) => padTop + plotH - (val / maxVal) * plotH;
+          const rawLengths = chartCycles.map((c) => c.length);
+          const minVal = Math.max(10, Math.min(18, ...rawLengths) - 4);
+          const maxVal = Math.max(37, ...rawLengths) + 3;
+          const yFor = (val) => padTop + plotH - ((val - minVal) / (maxVal - minVal)) * plotH;
 
           const y21 = yFor(21);
           const y35 = yFor(35);
           const yAvg = yFor(analysis.avgCycleLength);
+          const baselineY = padTop + plotH;
           const slotW = plotW / chartCycles.length;
           const barW = Math.min(26, Math.max(14, slotW * 0.54));
 
@@ -4099,7 +5268,7 @@
             const cx = padLeft + idx * slotW + slotW / 2;
             const bx = cx - barW / 2;
             const by = yFor(c.length);
-            const bh = Math.max(4, padTop + plotH - by);
+            const bh = Math.max(6, baselineY - by);
             const isOut = c.length < 21 || c.length > 35;
             const fill = isOut ? 'var(--warn-border)' : 'var(--accent)';
             const label = formatShortDate(c.startDate, cal);
@@ -4108,8 +5277,8 @@
                 <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${fill}">
                   <title>${escapeHtml(label)}: ${toPersianDigits(c.length)} روز</title>
                 </rect>
-                <text x="${cx.toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${toPersianDigits(c.length)}</text>
-                <text x="${cx.toFixed(1)}" y="${h - 14}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${escapeHtml(label)}</text>
+                <text x="${cx.toFixed(1)}" y="${(by - 7).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">${toPersianDigits(c.length)}</text>
+                <text x="${cx.toFixed(1)}" y="${h - 14}" text-anchor="middle" font-size="11.5" font-weight="500" fill="var(--text-muted)">${escapeHtml(label)}</text>
               </g>
             `;
           });
@@ -4119,16 +5288,18 @@
               <rect x="${padLeft}" y="${y35.toFixed(1)}" width="${plotW}" height="${(y21 - y35).toFixed(1)}" fill="var(--accent-soft)" opacity="0.55" rx="4"/>
               <line x1="${padLeft}" y1="${y35.toFixed(1)}" x2="${w - padRight}" y2="${y35.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
               <line x1="${padLeft}" y1="${y21.toFixed(1)}" x2="${w - padRight}" y2="${y21.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
-              <line x1="${padLeft}" y1="${yAvg.toFixed(1)}" x2="${w - padRight}" y2="${yAvg.toFixed(1)}" stroke="var(--symptom-dot)" stroke-width="1.5" stroke-dasharray="5 3"/>
-              <text x="${padLeft - 5}" y="${(y35 + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--text-muted)">${toPersianDigits(35)}</text>
-              <text x="${padLeft - 5}" y="${(y21 + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--text-muted)">${toPersianDigits(21)}</text>
+              <line x1="${padLeft}" y1="${baselineY.toFixed(1)}" x2="${w - padRight}" y2="${baselineY.toFixed(1)}" stroke="var(--border)"/>
+              <line x1="${padLeft}" y1="${yAvg.toFixed(1)}" x2="${w - padRight}" y2="${yAvg.toFixed(1)}" stroke="var(--symptom-dot)" stroke-width="1.6" stroke-dasharray="5 3"/>
+              <text x="${padLeft - 6}" y="${(y35 + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--text-muted)">${toPersianDigits(35)}</text>
+              <text x="${padLeft - 6}" y="${(y21 + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--text-muted)">${toPersianDigits(21)}</text>
+              <text x="${padLeft - 6}" y="${(baselineY + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--text-muted)">${toPersianDigits(minVal)}</text>
               ${barsSvg}
             </svg>
-            <div class="muted" style="font-size:11.5px;margin-top:4px;">بخش رنگی: بازه معمول ۲۱ تا ۳۵ روز · خط‌چین سبز: میانگین خودت (${toPersianDigits(analysis.avgCycleLength)} روز)</div>
+            <div class="muted" style="font-size:12px;margin-top:6px;">بخش رنگی: بازه ۲۱ تا ۳۵ روز · خط‌چین سبز: میانگین (${toPersianDigits(analysis.avgCycleLength)} روز)</div>
           `;
         }
 
-        // تاریخچه دوره‌ها
+        // تاریخچه دوره‌ها (حذف کم‌جلب‌توجه با حفظ تأیید)
         const histEl = document.getElementById('cycleHistoryContainer');
         if (analysis.sortedPeriods.length === 0) {
           histEl.innerHTML = '<p class="muted">هنوز دوره‌ای ثبت نکردی.</p>';
@@ -4147,17 +5318,17 @@
 
             const infoDiv = document.createElement('div');
             const titleDiv = document.createElement('div');
-            titleDiv.className = 'history-dates tabular';
+            titleDiv.className = 'history-dates';
             titleDiv.textContent = p.endDate
               ? `${formatDateLabel(p.startDate, cal, false)} تا ${formatDateLabel(p.endDate, cal, false)}`
               : `${formatDateLabel(p.startDate, cal, false)} (در جریان)`;
 
             const metaDiv = document.createElement('div');
-            metaDiv.className = 'history-meta tabular';
+            metaDiv.className = 'history-meta';
             const metaParts = [];
-            if (periodLen !== null) metaParts.push(`مدت دوره: ${toPersianDigits(periodLen)} روز`);
-            if (cycleLen !== null) metaParts.push(`طول چرخه: ${toPersianDigits(cycleLen)} روز`);
-            if (metaParts.length === 0) metaParts.push('تاریخ پایانش هنوز ثبت نشده');
+            if (periodLen !== null) metaParts.push(`مدت: ${toPersianDigits(periodLen)} روز`);
+            if (cycleLen !== null) metaParts.push(`چرخه: ${toPersianDigits(cycleLen)} روز`);
+            if (metaParts.length === 0) metaParts.push('پایان ثبت نشده');
             metaDiv.textContent = metaParts.join(' · ');
 
             infoDiv.appendChild(titleDiv);
@@ -4165,7 +5336,8 @@
 
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
-            delBtn.className = 'btn btn-secondary btn-sm';
+            delBtn.className = 'btn-ghost-danger';
+            delBtn.setAttribute('aria-label', `حذف دوره ${formatDateLabel(p.startDate, cal, false)}`);
             delBtn.textContent = 'حذف';
             delBtn.addEventListener('click', () => {
               openConfirmModal(
@@ -4253,7 +5425,6 @@
 
       function renderAll() {
         applyTheme();
-        renderBackupReminder();
         if (activeTab === 'calendar') {
           renderStatusHero();
           renderCalendar();
@@ -4264,23 +5435,34 @@
         } else if (activeTab === 'settings') {
           renderSettingsView();
         }
+        renderActiveBanner();
       }
 
       /* ---------------- مودال‌ها و قفل پین ---------------- */
       function openModal(title, renderBodyFn) {
+        lastFocusedModalTrigger = document.activeElement;
         document.getElementById('modalTitle').textContent = title;
         const body = document.getElementById('modalBody');
         body.innerHTML = '';
         renderBodyFn(body);
         const bd = document.getElementById('modalBackdrop');
+        bd.removeAttribute('inert');
         bd.classList.add('open');
         bd.setAttribute('aria-hidden', 'false');
+        const closeBtn = document.getElementById('closeModalBtn');
+        if (closeBtn) setTimeout(() => closeBtn.focus(), 40);
       }
 
       function closeModal() {
         const bd = document.getElementById('modalBackdrop');
+        if (!bd.classList.contains('open')) return;
         bd.classList.remove('open');
         bd.setAttribute('aria-hidden', 'true');
+        bd.setAttribute('inert', '');
+        if (lastFocusedModalTrigger && typeof lastFocusedModalTrigger.focus === 'function') {
+          lastFocusedModalTrigger.focus();
+        }
+        lastFocusedModalTrigger = null;
       }
 
       function openConfirmModal(title, message, confirmLabel, onConfirm, isDanger) {
@@ -4614,11 +5796,11 @@
 
             const dateInp = document.createElement('input');
             dateInp.type = 'date';
-            dateInp.className = 'field-input tabular';
+            dateInp.className = 'field-input';
             dateInp.max = today;
             dateInp.value = draft.lastStartDate;
             const preview = document.createElement('div');
-            preview.className = 'muted tabular';
+            preview.className = 'muted';
             preview.style.fontSize = '12.5px';
             preview.textContent = draft.includeLastPeriod && parseISODate(draft.lastStartDate)
               ? `تاریخ انتخابی: ${formatDateLabel(draft.lastStartDate, draft.calendar, true)}`
@@ -4864,16 +6046,14 @@
         return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
       }
 
-      let installBannerDismissed = false;
       function updatePWAInstallUI() {
         const row = document.getElementById('pwaInstallRow');
         const btn = document.getElementById('pwaInstallBtn');
         const hint = document.getElementById('pwaInstallHint');
-        const banner = document.getElementById('installPhoneBanner');
         const standalone = isRunningStandalone();
 
-        if (banner) {
-          banner.classList.toggle('hidden', standalone || installBannerDismissed);
+        if (typeof renderActiveBanner === 'function') {
+          renderActiveBanner();
         }
         if (!row || !btn) return;
         if (standalone) {
@@ -4907,7 +6087,7 @@
           openModal('گذاشتن اپ روی صفحه آیفون و آیپد', (body) => {
             const p = document.createElement('p');
             p.style.margin = '0';
-            p.innerHTML = '۱. این صفحه رو توی مرورگر <strong>سافاری (Safari)</strong> باز کن.<br>۲. پایین صفحه دکمه <strong>اشتراک‌گذاری (Share)</strong> رو بزن.<br>۳. گزینه <strong>Add to Home Screen</strong> رو انتخاب کن تا با اسم <strong>.</strong> و آیکون مشکی‌صورتی بیاد روی صفحه گوشیت!';
+            p.innerHTML = '۱. این صفحه رو توی مرورگر <strong>سافاری (Safari)</strong> باز کن.<br>۲. پایین صفحه دکمه <strong>اشتراک‌گذاری (Share)</strong> رو بزن.<br>۳. گزینه <strong>Add to Home Screen</strong> رو انتخاب کن تا با آیکون مشکی‌صورتی بیاد روی صفحه گوشیت!';
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'btn btn-primary btn-full';
@@ -4920,7 +6100,7 @@
           openModal('گذاشتن اپ روی صفحه گوشی', (body) => {
             const p = document.createElement('p');
             p.style.margin = '0';
-            p.innerHTML = '۱. گوشه بالای مرورگر (کروم یا سامسونگ اینترنت) روی <strong>⋮ (سه‌نقطه)</strong> بزن.<br>۲. گزینه <strong>Add to Home screen</strong> یا <strong>Install app</strong> رو انتخاب کن.<br>۳. تأییدش کن تا آیکون <strong>.</strong> بیاد روی صفحه گوشیت و حتی آفلاین هم باز بشه!';
+            p.innerHTML = '۱. گوشه بالای مرورگر (کروم یا سامسونگ اینترنت) روی <strong>⋮ (سه‌نقطه)</strong> بزن.<br>۲. گزینه <strong>Add to Home screen</strong> یا <strong>Install app</strong> رو انتخاب کن.<br>۳. تأییدش کن تا آیکون اپ بیاد روی صفحه گوشیت و حتی آفلاین هم باز بشه!';
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'btn btn-primary btn-full';
@@ -5014,8 +6194,11 @@
           return Boolean(initialized && db && currentUser && currentUser.emailVerified);
         }
 
+        function isSignedInUnverified() {
+          return Boolean(currentUser && !currentUser.emailVerified);
+        }
+
         function updateAuthUI() {
-          const verifyBanner = document.getElementById('emailVerifyBanner');
           const verifyText = document.getElementById('emailVerifyText');
           const statusTitle = document.getElementById('accountStatusTitle');
           const statusText = document.getElementById('accountStatusText');
@@ -5025,11 +6208,8 @@
 
           if (currentUser) {
             const verified = Boolean(currentUser.emailVerified);
-            if (verifyBanner) {
-              verifyBanner.classList.toggle('hidden', verified);
-              if (verifyText && !verified) {
-                verifyText.textContent = `لینک تأیید رو به ${currentUser.email || 'ایمیلت'} فرستادیم. هر وقت روش زدی، «تأیید کردم» رو بزن تا همگام‌سازی ابری راه بیفته.`;
-              }
+            if (verifyText && !verified) {
+              verifyText.textContent = `لینک تأیید به ${currentUser.email || 'ایمیلت'} رفت؛ بعد از کلیک، «تأیید کردم» رو بزن.`;
             }
             if (statusTitle) statusTitle.textContent = `خوش اومدی، ${currentUser.email || 'دوست عزیز'}`;
             if (statusText) {
@@ -5041,7 +6221,6 @@
             if (syncBtn) syncBtn.classList.toggle('hidden', !verified);
             if (logoutBtn) logoutBtn.classList.remove('hidden');
           } else {
-            if (verifyBanner) verifyBanner.classList.add('hidden');
             if (statusTitle) statusTitle.textContent = 'فعلاً بدون حساب استفاده می‌کنی';
             if (statusText) {
               statusText.textContent = initialized
@@ -5051,6 +6230,10 @@
             if (openBtn) openBtn.classList.remove('hidden');
             if (syncBtn) syncBtn.classList.add('hidden');
             if (logoutBtn) logoutBtn.classList.add('hidden');
+          }
+
+          if (typeof renderActiveBanner === 'function') {
+            renderActiveBanner();
           }
         }
 
@@ -5484,6 +6667,7 @@
           hideAuthScreen,
           maybeShowOnboardingAfterAuth,
           mapAuthError,
+          isSignedInUnverified,
           updateAuthUI
         };
       })();
@@ -5503,9 +6687,14 @@
           await commitState();
         });
 
+        document.getElementById('bannerDismissIrregularBtn').addEventListener('click', () => {
+          irregularBannerDismissedThisSession = true;
+          renderActiveBanner();
+        });
+
         document.getElementById('bannerDismissBtn').addEventListener('click', () => {
           reminderDismissedThisSession = true;
-          renderBackupReminder();
+          renderActiveBanner();
         });
 
         document.getElementById('bannerGoBackupBtn').addEventListener('click', () => {
@@ -5845,6 +7034,12 @@
         document.getElementById('closeModalBtn').addEventListener('click', closeModal);
         document.getElementById('modalBackdrop').addEventListener('click', (e) => {
           if (e.target.id === 'modalBackdrop') closeModal();
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeDaySheet();
+            closeModal();
+          }
         });
 
         // رویدادهای PWA (افزودن به صفحه گوشی)
